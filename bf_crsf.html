@@ -1,119 +1,116 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инструкция по настройке Betaflight</title>
+    <title>Прошивка и настройка Betaflight (CRSF) — MAVLinkSkyArc</title>
+    <meta name="description" content="Пошаговая инструкция по прошивке и настройке Betaflight для работы с CRSF-телеметрией в системе идентификации БВС.">
+    <meta name="author" content="Демидов В.В.">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Основное содержание руководства -->
-    <main class="guide-content">
-        <header class="guide-header">
-            <h1>🛠 Прошивка и настройка Betaflight</h1>
-        </header>
-        <div class="warning">
-            <strong>⚠️ Внимание:</strong> В настоящее время только <b>Developed 2026.6.0-alpha (pre-release)</b> версия прошивки <a href="http://www.betaflight.com/">Betaflight</a> имеет расширенную (Extended GPS frame) информацию CRSF телеметрии, достаточную для системы идентификации полета БВС.
-                    ⚠️CRSF телеметрия текущего 2025.12 релиза Betaflight не пригодна для идентификации!!!</div>
 
-        <!-- Глава 1 -->
-        <section id="chapter1" class="chapter">
-            <div class="step">
-                <h3><span class="step-number">1</span>Запуск Betaflight Configurator</h3>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<main id="main" class="guide-content page">
+
+    <header class="guide-header">
+        <h1>🛠 Прошивка и настройка Betaflight (CRSF)</h1>
+    </header>
+
+    <div class="callout callout--warn">
+        <p><strong>⚠️ Внимание:</strong> в настоящее время только
+        <strong>Developed 2026.6.0-alpha (pre-release)</strong> версия прошивки
+        <a href="http://www.betaflight.com/">Betaflight</a> имеет расширенную
+        (<em>Extended GPS frame</em>) информацию CRSF-телеметрии, достаточную
+        для системы идентификации полёта БВС.</p>
+        <p>⚠️ CRSF-телеметрия текущего 2025.12 релиза Betaflight
+        <strong>не пригодна для идентификации!</strong></p>
+    </div>
+
+    <!-- ═══ Глава 1: Настройка Betaflight ═══ -->
+    <section id="chapter1" class="chapter">
+
+        <ol class="steps">
+
+            <li class="step">
+                <h3>Запуск Betaflight Configurator</h3>
                 <p>
-                  <a href="http:\\app.betaflight.com">Откройте Online Betaflight Configurator. </a>
+                    <a href="https://app.betaflight.com/">Откройте Online Betaflight Configurator.</a>
                 </p>
-                <p>Подключите полетный контроллер</p>
-                <p>Перейдите в раздел Firmware flasher</p>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span> Прошивка Betaflight</h3>
-                <p>Выберите свой полетный контроллер в списке.</p>
-                <p>Выберите <b>Developed</b> версию firmware.</p>
+                <p>Подключите полётный контроллер.</p>
+                <p>Перейдите в раздел <em>Firmware flasher</em>.</p>
+            </li>
+
+            <li class="step">
+                <h3>Прошивка Betaflight</h3>
+                <p>Выберите свой полётный контроллер в списке.</p>
+                <p>Выберите <strong>Developed</strong> версию firmware.</p>
                 <p>Укажите необходимые опции.</p>
-                <p>Оставьте CRSF в качестве Radio Protocol и Telemetry Protocol.</p>
+                <p>Оставьте <code>CRSF</code> в качестве Radio Protocol и Telemetry Protocol.</p>
                 <p>Загрузите firmware (online).</p>
                 <p>Прошейте firmware.</p>
-                <div class="image-container">
+                <figure class="figure">
                     <img src="images/bf_flash_crsf.jpg"
-                         alt="Прошивка Beteflight firmware"
-                         class="guide-image">
-                    <p class="image-caption">Рис. 1:Прошивка Beteflight firmware</p>
-                </div>
-            </div>
+                         alt="Прошивка Betaflight firmware с CRSF"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 1: Прошивка Betaflight firmware</figcaption>
+                </figure>
+            </li>
 
-            <div class="step">
-                <h3><span class="step-number">3</span> Настройка порта UART</h3>
+            <li class="step">
+                <h3>Настройка порта UART</h3>
                 <p>Войдите в конфигуратор после прошивки BF firmware.</p>
-                <p>Перейдите на закладку Ports.</p>
-                <p>Для порта ELRS-приемника включите режим Serial-Rx</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/bf_port_crsf.jpg"
-                             alt="Настройка порта"
-                             class="guide-image">
-                        <p class="image-caption">Рис. 2: Настройка порта</p>
-                    </div>
-                </div>
-            </div>
+                <p>Перейдите на закладку <em>Ports</em>.</p>
+                <p>Для порта ELRS-приёмника включите режим <em>Serial-Rx</em>.</p>
+                <figure class="figure">
+                    <img src="images/bf_port_crsf.jpg"
+                         alt="Настройка порта UART для CRSF"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 2: Настройка порта</figcaption>
+                </figure>
+            </li>
 
-            <div class="step">
-                <h3><span class="step-number">4</span> Настройка приемника</h3>
-                <p>Перейдите на закладку Receiver.</p>
-                <p>Установите Receiver mode - Serial, Serial receiver provider - CRSF, включите телеметрию</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/bf_receiver_crsf.jpg"
-                             alt="Настройка приемника"
-                             class="guide-image">
-                        <p class="image-caption">Рис. 3: Настройка приемника</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <li class="step">
+                <h3>Настройка приёмника</h3>
+                <p>Перейдите на закладку <em>Receiver</em>.</p>
+                <p>Установите Receiver mode — <em>Serial</em>, Serial receiver provider —
+                   <code>CRSF</code>, включите телеметрию.</p>
+                <figure class="figure">
+                    <img src="images/bf_receiver_crsf.jpg"
+                         alt="Настройка приёмника CRSF"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 3: Настройка приёмника</figcaption>
+                </figure>
+            </li>
 
-        <!-- Навигационные кнопки -->
-        <div class="nav-buttons">
-            <a href="index.html#setup_crsf_manual" class="nav-btn">На главную страницу</a>
-        </div>
-    </main>
+        </ol>
 
-    <script>
-        // Плавная прокрутка к якорям
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+    </section>
+
+    <!-- ═══ Навигация ═══ -->
+    <nav class="nav-buttons" aria-label="Навигация по руководству">
+        <a href="index.html#setup_crsf_manual" class="nav-btn prev">На главную страницу</a>
+    </nav>
+
+</main>
+
+<script>
+    // Плавная прокрутка к якорям внутри страницы
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
                 e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 20,
-                        behavior: 'smooth'
-                    });
-                }
-            });
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
         });
+    });
+</script>
 
-        // Подсветка текущего раздела при прокрутке
-        window.addEventListener('scroll', function() {
-            const chapters = document.querySelectorAll('.chapter');
-            const scrollPosition = window.scrollY + 100;
-
-            chapters.forEach(chapter => {
-                const chapterTop = chapter.offsetTop;
-                const chapterHeight = chapter.clientHeight;
-                const chapterId = chapter.getAttribute('id');
-
-                if(scrollPosition >= chapterTop && scrollPosition < chapterTop + chapterHeight) {
-                    document.querySelectorAll('.toc a').forEach(link => {
-                        link.style.fontWeight = link.getAttribute('href') === `#${chapterId}` ? 'bold' : 'normal';
-                    });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
