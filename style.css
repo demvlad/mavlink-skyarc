@@ -1,465 +1,885 @@
-        /* Дополнительные минимальные стили для стартовой страницы */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: #333;
-            line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .main-container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 40px;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            text-align: center;
-        }
-
-        .logo {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            color: #2196F3;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            color: #2c3e50;
-            font-weight: 700;
-        }
-
-        .tagline {
-            font-size: 1.3rem;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
-
-        .description {
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-            text-align: left;
-            padding: 0 20px;
-            color: #555;
-        }
-
-        .features {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .feature {
-            flex: 1;
-            min-width: 200px;
-            background: #f8f9fa;
-            padding: 25px 20px;
-            border-radius: 12px;
-            border-left: 5px solid #2196F3;
-            text-align: left;
-        }
-
-        .feature h3 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 15px 35px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 180px;
-        }
-
-        .btn-primary {
-            background: #2196F3;
-            color: white;
-            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
-        }
-
-        .btn-primary:hover {
-            background: #1976D2;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: #2196F3;
-            border: 2px solid #2196F3;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(33, 150, 243, 0.1);
-            transform: translateY(-3px);
-        }
-
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            color: #7f8c8d;
-            font-size: 0.9rem;
-        }
-
-        .copyright {
-            margin-top: 10px;
-            font-size: 0.85rem;
-        }
-
-        /* Адаптивность */
-        @media (max-width: 768px) {
-            .main-container {
-                padding: 25px;
-                margin: 20px auto;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .tagline {
-                font-size: 1.1rem;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-
-        .max-width {
-            width: 300px:
-            height: auto;
-        }
-
-        /* Навигация */
-        .toc {
-            background: #fff;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-left: 4px solid #4a6ee0;
-        }
-
-        .toc h2 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-
-        .toc ul {
-            list-style-type: none;
-            padding-left: 10px;
-        }
-
-        .toc li {
-            margin: 10px 0;
-        }
-
-        .toc a {
-            text-decoration: none;
-            color: #4a6ee0;
-            display: flex;
-            align-items: center;
-        }
-
-        .toc a:hover {
-            color: #2c3e50;
-            text-decoration: underline;
-        }
-
-        /* Основной контент */
-        .guide-content {
-            background: #fff;
-            border-radius: 8px;
-            padding: 30px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-        }
-
-        .guide-header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #eee;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px solid #eee;
-        }
-
-        .guide-header h1 {
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .chapter {
-            margin: 40px 0;
-            scroll-margin-top: 20px;
-        }
-
-        .chapter h2 {
-            color: #4a6ee0;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-            font-size: 1.8em;
-        }
-
-        .step {
-            margin: 25px 0;
-            padding: 20px;
-            background: #f8fafc;
-            border-radius: 6px;
-            border-left: 3px solid #4a6ee0;
-            text-align: left;
-        }
-
-        .step h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
-
-        .step li {
-            text-align: left;
-        }
-
-
-        .step-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            background: #4a6ee0;
-            color: white;
-            border-radius: 50%;
-            margin-right: 10px;
-            font-size: 0.9em;
-        }
-
-        /* Изображения */
-        .image-container {
-            margin: 20px 0;
-            text-align: center;
-        }
-
-        .guide-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 6px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
-            border: 1px solid #ddd;
-            transition: transform 0.3s ease;
-            text-align: center;
-        }
-
-        .guide-image:hover {
-            transform: scale(1.01);
-        }
-
-        .image-caption {
-            font-style: italic;
-            color: #666;
-            margin-top: 10px;
-            font-size: 0.9em;
-            text-align: center;
-        }
-
-        .image-comparison {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin: 25px 0;
-            text-align: center;
-        }
-
-        .image-comparison div {
-            flex: 1;
-            min-width: 300px;
-        }
-
-
-        .image-25 {
-            width: 25%;
-            height-auto;
-        }
-
-        .image-30 {
-            width: 30%;
-            height-auto;
-        }
-
-        .image-50 {
-            width: 50%;
-            height-auto;
-        }
-
-        .image-75 {
-            width: 75%;
-            height-auto;
-        }
-
-        /* Подсказки и примечания */
-        .tip {
-            background: #e8f4fd;
-            border-left: 4px solid #2196f3;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 6px 6px 0;
-        }
-
-        .warning {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 6px 6px 0;
-            text-align: left;
-        }
-
-        /* Кнопки навигации */
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-
-        .nav-btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #4a6ee0;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
-            transition: background 0.3s;
-        }
-
-        .nav-btn:hover {
-            background: #3a5ed0;
-        }
-
-        .nav-btn.prev::before {
-            content: "← ";
-        }
-
-        .nav-btn.next::after {
-            content: " →";
-        }
-
-        /* Адаптивность */
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-
-            .guide-content {
-                padding: 20px;
-            }
-
-            .guide-header h1 {
-                font-size: 2em;
-            }
-
-            .image-comparison {
-                flex-direction: column;
-            }
-
-            .nav-buttons {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .nav-btn {
-                text-align: center;
-            }
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            background: rgba(33, 150, 243, 0.05);
-            border-radius: 8px;
-            width: fit-content;
-            text-align: center;
-            margin: 10px auto;
-        }
-
-        .contact-icon {
-            font-size: 20px;
-        }
-
-        .contact-info {
-            flex: 1;
-        }
-
-        .contact-label {
-            font-size: 12px;
-            margin-bottom: 4px;
-        }
-
-        .contact-value {
-            font-size: 14px !important;
-            font-weight: 500 !important;
-            max-width: 100% !important;
-            display: block !important;
-        }
-
-        /* Дополнительные стили */
-        code {
-            background: #f1f3f4;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-
-        .keyboard-key {
-            display: inline-block;
-            padding: 2px 8px;
-            background: #e9ecef;
-            border: 1px solid #adb5bd;
-            border-radius: 4px;
-            font-family: monospace;
-            box-shadow: 0 2px 0 #adb5bd;
-            margin: 0 2px;
-        }
-
+/* ═══════════════════════════════════════════════════════════════
+   MAVLinkSkyArc — style.css (объединённый)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Reset ─────────────────────────────────────────────────── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── База ──────────────────────────────────────────────────── */
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a { color: #2196F3; }
+
+:focus-visible {
+    outline: 2px solid #2196F3;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   СТАРЫЕ КЛАССЫ
+   (используются на: bf.html, elrs.html, checking.html, esp32.html,
+    bf_crsf.html, elrs_espnow.html, elrs_crsf.html, license.html и др.)
+   ═══════════════════════════════════════════════════════════════ */
+
+.main-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.logo {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #2196F3;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.tagline {
+    font-size: 1.3rem;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.description {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    text-align: left;
+    padding: 0 20px;
+    color: #555;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.feature {
+    flex: 1;
+    min-width: 200px;
+    background: #f8f9fa;
+    padding: 25px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #2196F3;
+    text-align: left;
+}
+
+.feature h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    cursor: pointer;
+    border: 0;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: #2196F3;
+    color: white;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #2196F3;
+    border: 2px solid #2196F3;
+}
+
+.btn-secondary:hover {
+    background: rgba(33, 150, 243, 0.1);
+    transform: translateY(-3px);
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.copyright {
+    margin-top: 10px;
+    font-size: 0.85rem;
+}
+
+/* ИСПРАВЛЕНО: было `width: 300px: height: auto;` (двоеточие) */
+.max-width {
+    width: 300px;
+    height: auto;
+}
+
+/* ── Старое блочное оглавление (внутри guide-content) ───────── */
+.toc {
+    background: #fff;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 4px solid #4a6ee0;
+}
+
+.toc h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.toc ul {
+    list-style-type: none;
+    padding-left: 10px;
+}
+
+.toc li { margin: 10px 0; }
+
+.toc a {
+    text-decoration: none;
+    color: #4a6ee0;
+    display: flex;
+    align-items: center;
+}
+
+.toc a:hover {
+    color: #2c3e50;
+    text-decoration: underline;
+}
+
+/* ── Основной контент guide-страниц ─────────────────────────── */
+.guide-content {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.guide-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+}
+
+.guide-header h1 {
+    color: #2c3e50;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.chapter {
+    margin: 40px 0;
+    scroll-margin-top: 20px;
+}
+
+.chapter h2 {
+    color: #4a6ee0;
+    border-bottom: 2px solid #eaeaea;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+.step {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border-left: 3px solid #4a6ee0;
+    text-align: left;
+}
+
+.step h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.step li { text-align: left; }
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #4a6ee0;
+    color: white;
+    border-radius: 50%;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+/* ── Изображения ─────────────────────────────────────────────── */
+.image-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.guide-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.guide-image:hover { transform: scale(1.01); }
+
+.image-caption {
+    font-style: italic;
+    color: #666;
+    margin-top: 10px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.image-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.image-comparison div {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* ИСПРАВЛЕНО: было `height-auto;` — невалидное свойство */
+.image-25 { width: 25%; height: auto; }
+.image-30 { width: 30%; height: auto; }
+.image-50 { width: 50%; height: auto; }
+.image-75 { width: 75%; height: auto; }
+
+/* ── Подсказки и примечания ──────────────────────────────────── */
+.tip {
+    background: #e8f4fd;
+    border-left: 4px solid #2196f3;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+}
+
+.warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 6px 6px 0;
+    text-align: left;
+}
+
+/* ── Кнопки навигации ────────────────────────────────────────── */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #4a6ee0;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.nav-btn:hover { background: #3a5ed0; }
+
+.nav-btn.prev::before { content: "← "; }
+.nav-btn.next::after  { content: " →"; }
+
+/* ── Контактный блок (старый) ────────────────────────────────── */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(33, 150, 243, 0.05);
+    border-radius: 8px;
+    width: fit-content;
+    text-align: center;
+    margin: 10px auto;
+}
+
+.contact-icon { font-size: 20px; }
+.contact-info { flex: 1; }
+.contact-label { font-size: 12px; margin-bottom: 4px; }
+
+.contact-value {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    max-width: 100% !important;
+    display: block !important;
+}
+
+/* ── Разное ──────────────────────────────────────────────────── */
+code {
+    background: #f1f3f4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.keyboard-key {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e9ecef;
+    border: 1px solid #adb5bd;
+    border-radius: 4px;
+    font-family: monospace;
+    box-shadow: 0 2px 0 #adb5bd;
+    margin: 0 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   НОВЫЕ КЛАССЫ
+   (только для главной страницы)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Skip-link ───────────────────────────────────────────────── */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1000;
+    background: #fff;
+    color: #2196F3;
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* ── Баннер-уведомление ──────────────────────────────────────── */
+/* Компенсируем body padding: 20px, чтобы баннер был edge-to-edge */
+.banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: #fff3cd;
+    border-bottom: 2px solid #ffc107;
+    padding: .75rem 1rem;
+    font-size: .95rem;
+    margin: -20px -20px 0;
+    border-radius: 0;
+}
+
+.banner__text {
+    flex: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #6c5b1e;
+    text-align: left;
+}
+
+.banner__text strong { color: #b26a00; }
+
+.banner__close {
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #b26a00;
+    padding: 0 .25rem;
+    align-self: flex-start;
+}
+
+.banner__close:hover { opacity: .7; }
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero {
+    text-align: center;
+    padding: 0 0 2rem;
+}
+
+.hero__logo {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.hero__title {
+    font-size: 2.5rem;
+    margin: 0 0 15px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.hero__tagline {
+    font-size: 1.3rem;
+    color: #7f8c8d;
+    margin: 0 auto 1.5rem;
+    max-width: 40ch;
+    font-weight: 400;
+}
+
+.hero__license {
+    max-width: 44ch;
+    margin: 0 auto 1.25rem;
+    padding: .75rem 1rem;
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 8px;
+    font-size: .95rem;
+    text-align: left;
+}
+
+.hero__license a {
+    color: #b26a00;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hero__license a:hover { text-decoration-thickness: 2px; }
+
+.hero__actions {
+    display: flex;
+    gap: .75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero__contact {
+    margin-top: 1.25rem;
+    color: #7f8c8d;
+    font-size: .95rem;
+}
+
+.hero__contact a {
+    color: #2196F3;
+    text-decoration: none;
+}
+
+.hero__contact a:hover { text-decoration: underline; }
+
+/* Кнопка RuStore в hero — переопределяем старый .btn */
+.hero .btn {
+    padding: .9rem 1.75rem;
+    font-size: 1.05rem;
+}
+
+.btn--primary {
+    background: #2196F3;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.btn--primary:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+/* ── Sticky-оглавление главной ───────────────────────────────── */
+.pagetoc {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-block: 1px solid #e4e7ec;
+    margin: 0 -40px 1.5rem;   /* компенсируем padding .main-container */
+    padding: 0;
+}
+
+.pagetoc ul {
+    display: flex;
+    gap: .25rem;
+    overflow-x: auto;
+    list-style: none;
+    margin: 0;
+    padding: .5rem 40px;
+    scrollbar-width: none;
+}
+
+.pagetoc ul::-webkit-scrollbar { display: none; }
+
+.pagetoc a {
+    display: block;
+    padding: .4rem .75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #374151;
+    white-space: nowrap;
+    font-size: .95rem;
+}
+
+.pagetoc a:hover { background: #f3f4f6; }
+
+/* ── Подчинённое оглавление в аккордеонах ────────────────────── */
+.pagetoc-sub ol {
+    padding-left: 1.25rem;
+    margin: .5rem 0;
+}
+
+.pagetoc-sub li { margin: .15rem 0; }
+
+.pagetoc-sub a {
+    color: #4a6ee0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: .95rem;
+}
+
+.pagetoc-sub a:hover { color: #2c3e50; }
+
+/* ── .page — обёртка основного контента главной ──────────────── */
+.page {
+    text-align: left;
+    max-width: 100%;
+}
+
+/* ── Секции ──────────────────────────────────────────────────── */
+.section {
+    margin-block: 2.5rem;
+    scroll-margin-top: 60px;   /* отступ под sticky .pagetoc */
+}
+
+.section__title {
+    font-size: 1.75rem;
+    color: #2c3e50;
+    margin: 0 0 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Инлайн-ссылки внутри .page — чтобы не выглядели как кнопки */
+.page a:not(.btn):not(.nav-btn) {
+    color: #2196F3;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+}
+
+.page a:not(.btn):not(.nav-btn):hover {
+    text-decoration-thickness: 2px;
+}
+
+/* ── Grid карточек «Возможности» ────────────────────────────── */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card {
+    padding: 1.25rem;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.card h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.05rem;
+    color: #2c3e50;
+}
+
+.card p { margin: 0; color: #555; }
+
+/* ── Аккордеон (details/summary) ─────────────────────────────── */
+.accordion {
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    margin-block: .75rem;
+    overflow: hidden;
+    background: #fff;
+}
+
+.accordion summary {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    background: #f8fafc;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+    color: #2c3e50;
+}
+
+.accordion summary::-webkit-details-marker { display: none; }
+
+.accordion summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #4a6ee0;
+    transition: transform .2s ease;
+    flex-shrink: 0;
+}
+
+.accordion[open] summary::after { content: "−"; }
+.accordion summary:hover { background: #eef2f7; }
+
+.accordion__body {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #e4e7ec;
+    text-align: left;
+}
+
+.accordion__body > :first-child { margin-top: 0; }
+.accordion__body > :last-child  { margin-bottom: 0; }
+
+/* ── Callouts ────────────────────────────────────────────────── */
+.callout {
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    margin-block: 1rem;
+    text-align: left;
+}
+
+.callout--warn {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+.callout--warn strong { color: #b26a00; }
+
+.callout--warn ul {
+    margin: .5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.callout--warn p { margin: .35rem 0; }
+.callout--warn p:last-child { margin-bottom: 0; }
+
+/* ── Изображения (новые) ─────────────────────────────────────── */
+.figure {
+    margin: 0;
+    text-align: center;
+}
+
+.figure--narrow {
+    max-width: 420px;
+    margin-inline: auto;
+}
+
+.figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    margin: 0 auto;
+}
+
+.figure figcaption {
+    font-size: .85rem;
+    color: #666;
+    margin-top: .5rem;
+    font-style: italic;
+}
+
+/* figcaption внутри .image-comparison */
+.page .image-comparison figcaption {
+    font-size: .85rem;
+    color: #666;
+    margin-top: .5rem;
+    font-style: italic;
+}
+
+/* .image-comparison с <figure> вместо <div> — растягиваем */
+.page .image-comparison > figure {
+    flex: 1 1 180px;
+    min-width: 180px;
+}
+
+/* ── Шаги инструкции на главной ──────────────────────────────── */
+/* .step уже определён выше для других страниц.
+   Здесь — только точечные дополнения для главной. */
+
+.page .steps {
+    padding-left: 0;
+    list-style: none;
+    margin: 0;
+    counter-reset: step;
+}
+
+.page .steps .step {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #4a6ee0;
+}
+
+.page .steps .step h3 {
+    margin: 0 0 .75rem;
+    font-size: 1.2rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+}
+
+/* Нумерация через CSS-counter (1, 2, 3…) */
+.page .steps .step h3::before {
+    counter-increment: step;
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #4a6ee0;
+    color: white;
+    border-radius: 50%;
+    margin-right: 12px;
+    font-size: .9em;
+    flex-shrink: 0;
+}
+
+/* ── Двухколоночный блок ─────────────────────────────────────── */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-block: 1rem;
+}
+
+.two-col h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+/* ── Адаптивность ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+
+    .main-container {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .pagetoc {
+        margin-inline: -25px;         /* компенсация padding .main-container */
+        top: 0;
+    }
+    .pagetoc ul { padding-inline: 25px; }
+
+    .banner {
+        margin: -10px -10px 0;         /* компенсация body padding: 10px */
+    }
+
+    h1 { font-size: 2rem; }
+    .hero__title { font-size: 2rem; }
+    .hero__tagline { font-size: 1.1rem; }
+
+    .cta-buttons,
+    .hero__actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero .btn,
+    .btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .guide-content { padding: 20px; }
+    .guide-header h1 { font-size: 2em; }
+    .image-comparison { flex-direction: column; }
+
+    .page .image-comparison > figure { min-width: 0; }
+
+    .nav-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-btn { text-align: center; }
+
+    .section__title { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
