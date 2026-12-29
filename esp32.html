@@ -1,151 +1,177 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инструкция по настройке ESP32</title>
+    <title>Прошивка и настройка платы ESP32 — MAVLinkSkyArc</title>
+    <meta name="description" content="Пошаговая прошивка и настройка платы ESP32 для ретрансляции CRSF ESP-NOW телеметрии ExpressLRS в MAVLink по Wi‑Fi.">
+    <meta name="author" content="Демидов В.В.">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <main class="guide-content">
-        <header class="guide-header">
-            <h1>🛠 Прошивка и настройка платы ESP32</h1>
-        </header>
-        <div class="description">
-            <p>Для ретрансляции пакетов CRSF ESP-NOW телеметрии от пульта ExpressLRS в MAVLink телеметрию по UDP Wi-Fi необходима плата ESP32 со специальной прошивкой.</p>
-            <p><a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge">Прошивка ESP32 находится в открытом репозитории GitHub.</a></p>
-            <p>На текущий момент прошивка успешно собирается и проверена на платах типа esp32dev: ESP32-DevKitC V1 - ESP2CH340TYPE-С30, ESP2CP2102TYPE-С38 стоимостью 400руб на Ozon.</p>
-            <p>Для других типов плат ESP32 - просьба делать сборку прошивки из исходных файлов проекта и проверку работы самостоятельно. Репозиторий проекта на GitHub открыт для Ваших доработок. Краткая инструкция процесса разработки в GitHub изложена в <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge?tab=contributing-ov-file#using-git-and-github">разделе Using Git and GitHub</a> репозитория.</p>
-        </div>
-        <section id="chapter1" class="chapter">
-            <h2>📚 Заливка прошивки в плату ESP32</h2>
-            <div class="step">
-                <h3><span class="step-number">1</span>Скачайте файл прошивки с GitHub</h3>
-                <p>В разделе <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge/releases">release</a> репозитория проекта скачайте крайнюю версию прошивки (2.1.0 Pre release на текущий момент) - файл esp32_.elf</p>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span> Скачайте утилиту для прошивки платы ESP32</h3>
-                <p>Утилиту espflash для прошивки платы можно загрузить <a href="https://github.com/esp-rs/espflash/releases">здесь,</a> файл espflash-x86_64-pc-windows-msvc.zip для Windows</p>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">3</span> Прошивка платы ESP32</h3>
-                <p>Установите драйвера для платы (<a href="https://www.silabs.com/documents/public/software/CP210x_Universal_Windows_Driver.zip">CP2102</a> или <a href="https://file.wch.cn/download/file?id=65">CH340</a>).</p>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<main id="main" class="guide-content page">
+
+    <header class="guide-header">
+        <h1>🛠 Прошивка и настройка платы ESP32</h1>
+    </header>
+
+    <div class="description">
+        <p>Для ретрансляции пакетов CRSF ESP-NOW телеметрии от пульта ExpressLRS
+           в MAVLink-телеметрию по UDP Wi‑Fi необходима плата ESP32 со специальной
+           прошивкой.</p>
+        <p><a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge">Прошивка ESP32 находится в открытом репозитории GitHub.</a></p>
+        <p>На текущий момент прошивка успешно собирается и проверена на платах типа
+           <code>esp32dev</code>: ESP32‑DevKitC V1 — ESP32 CH340 TYPE‑C 30,
+           ESP32 CP2102 TYPE‑C 38 стоимостью 400 руб. на Ozon.</p>
+        <p>Для других типов плат ESP32 — просьба делать сборку прошивки из исходных
+           файлов проекта и проверку работы самостоятельно. Репозиторий проекта на GitHub
+           открыт для ваших доработок. Краткая инструкция процесса разработки в GitHub
+           изложена в
+           <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge?tab=contributing-ov-file#using-git-and-github">разделе Using Git and GitHub</a>
+           репозитория.</p>
+    </div>
+
+    <!-- ═══ Глава 1: Заливка прошивки ═══ -->
+    <section id="chapter1" class="chapter">
+        <h2>📚 Заливка прошивки в плату ESP32</h2>
+
+        <ol class="steps">
+
+            <li class="step">
+                <h3>Скачайте файл прошивки с GitHub</h3>
+                <p>В разделе
+                   <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge/releases">release</a>
+                   репозитория проекта скачайте крайнюю версию прошивки
+                   (<em>2.1.0 Pre‑release</em> на текущий момент) — файл
+                   <code>esp32_.elf</code>.</p>
+            </li>
+
+            <li class="step">
+                <h3>Скачайте утилиту для прошивки платы ESP32</h3>
+                <p>Утилиту <code>espflash</code> для прошивки платы можно загрузить
+                   <a href="https://github.com/esp-rs/espflash/releases">здесь</a> —
+                   файл <code>espflash-x86_64-pc-windows-msvc.zip</code> для Windows.</p>
+            </li>
+
+            <li class="step">
+                <h3>Прошивка платы ESP32</h3>
+                <p>Установите драйверы для платы
+                   (<a href="https://www.silabs.com/documents/public/software/CP210x_Universal_Windows_Driver.zip">CP2102</a>
+                   или <a href="https://file.wch.cn/download/file?id=65">CH340</a>).</p>
                 <p>Подключите плату ESP32 к компьютеру.</p>
-                <p>Скопируте утилиту espflash и файл прошивки в одну директорию. Запустите командную строку cmd, перейдите в командной строке в этот директорий.</p>
-                <p>Залейте прошивку в плату командой: <i>espflash flash firmware.elf</i></p>
-                <p>где: <i>firmware.elf</i> - полное имя файла прошивки.</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/flash_firmware.jpg"
-                             class="guide-image">
-                        <p class="image-caption">Прошивка платы ESP32</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="chapter2" class="chapter">
-            <h2>📚 Настройка прошивки</h2>
-            <div class="step">
-                <h3><span class="step-number">1</span>Определение MAC адреса аппаратуры ELRS</h3>
-                <p>Для настройки прошивки необходимо знание MAC адреса аппаратуры TX(пульта) ELRS, который определяется Binding-фразой.</p>
-                <p>Для определения MAC адреса зайдите в Web-конфигуратор TX ELRS и запишите MAC адрес. Переведите числа в 16-ричный формат.</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/phrase.jpg"
-                             class="guide-image">
-                        <p class="image-caption">MAC адрес аппаратуры</p>
-                    </div>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span>Вход в web-конфигуратор прошивки платы ESP32</h3>
+                <p>Скопируйте утилиту <code>espflash</code> и файл прошивки в одну
+                   директорию. Запустите командную строку <code>cmd</code>, перейдите
+                   в командной строке в эту директорию.</p>
+                <p>Залейте прошивку в плату командой:
+                   <code>espflash flash firmware.elf</code></p>
+                <p>где <code>firmware.elf</code> — полное имя файла прошивки.</p>
+
+                <figure class="figure">
+                    <img src="images/flash_firmware.jpg"
+                         alt="Прошивка платы ESP32"
+                         loading="lazy" decoding="async">
+                    <figcaption>Прошивка платы ESP32</figcaption>
+                </figure>
+            </li>
+
+        </ol>
+    </section>
+
+    <!-- ═══ Глава 2: Настройка прошивки ═══ -->
+    <section id="chapter2" class="chapter">
+        <h2>📚 Настройка прошивки</h2>
+
+        <ol class="steps">
+
+            <li class="step">
+                <h3>Определение MAC-адреса аппаратуры ELRS</h3>
+                <p>Для настройки прошивки необходимо знание MAC-адреса аппаратуры TX
+                   (пульта) ELRS, который определяется Binding-фразой.</p>
+                <p>Для определения MAC-адреса зайдите в Web-конфигуратор TX ELRS
+                   и запишите MAC-адрес. Переведите числа в 16‑ричный формат.</p>
+
+                <figure class="figure">
+                    <img src="images/phrase.jpg"
+                         alt="MAC-адрес аппаратуры ELRS"
+                         loading="lazy" decoding="async">
+                    <figcaption>MAC-адрес аппаратуры</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Вход в web-конфигуратор прошивки платы ESP32</h3>
                 <p>Включите питание платы ESP32.</p>
-                <p>После включения создается точка доступа Wi-Fi с именем <b>mavlink</b> и паролем для входа <b>12345678</b>.</p>
-                <p>Подключитесь к точке доступа и откройте в интернет браузере страницу <b>http://192.168.4.1</b> конфигуратора.</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/mac-address.jpg"
-                             class="guide-image">
-                        <p class="image-caption">Конфигуратор</p>
-                    </div>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">3</span> Установка MAC адреса </h3>
-                <p>На странице "MAC-Address" конфигуратора введите MAC-адрес передатчика TX ELRS и сохраните его нажатием кнопки "Save MAC"</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/mac-address.jpg"
-                             class="guide-image">
-                        <p class="image-caption">Установка MAC адреса</p>
-                    </div>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">4</span> Настройка точки доступа ESP32</h3>
-                <p>Перейдите на страницу "WIFI" конфтгуратора.</p>
-                <p>Установите режим "WiFi client", для подключения платы к внешней точке доступа на смартфоне (2.4ГГц), которую нужно предварительно настроить.</p>
-                <p>Введите SSID и пароль внешней точки доступа и нажмите кнопку "Save WiFi".</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/wifi-client.jpg"
-                             class="guide-image">
-                        <p class="image-caption">Настройка подключения к Wi-Fi смартфона</p>
-                    </div>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">5</span> Завершение</h3>
+                <p>После включения создаётся точка доступа Wi‑Fi с именем
+                   <strong>mavlink</strong> и паролем для входа
+                   <strong>12345678</strong>.</p>
+                <p>Подключитесь к точке доступа и откройте в интернет-браузере страницу
+                   <strong>http://192.168.4.1</strong> конфигуратора.</p>
+
+                <figure class="figure">
+                    <img src="images/mac-address.jpg"
+                         alt="Конфигуратор платы ESP32"
+                         loading="lazy" decoding="async">
+                    <figcaption>Конфигуратор</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Установка MAC-адреса</h3>
+                <p>На странице <em>MAC‑Address</em> конфигуратора введите MAC-адрес
+                   передатчика TX ELRS и сохраните его нажатием кнопки
+                   <em>Save MAC</em>.</p>
+
+                <figure class="figure">
+                    <img src="images/mac-address.jpg"
+                         alt="Установка MAC-адреса передатчика"
+                         loading="lazy" decoding="async">
+                    <figcaption>Установка MAC-адреса</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Настройка точки доступа ESP32</h3>
+                <p>Перейдите на страницу <em>WIFI</em> конфигуратора.</p>
+                <p>Установите режим <em>WiFi client</em> для подключения платы
+                   к внешней точке доступа на смартфоне (2.4 ГГц), которую нужно
+                   предварительно настроить.</p>
+                <p>Введите SSID и пароль внешней точки доступа и нажмите кнопку
+                   <em>Save WiFi</em>.</p>
+
+                <figure class="figure">
+                    <img src="images/wifi-client.jpg"
+                         alt="Настройка подключения к Wi‑Fi смартфона"
+                         loading="lazy" decoding="async">
+                    <figcaption>Настройка подключения к Wi‑Fi смартфона</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Завершение</h3>
                 <p>После выполнения всех пунктов настройка завершена.</p>
-                <div class="warning">
-                    <p></p>
-                    <p>⚠️ Для подключения платы к смартфону в дальнейшем, необходимо сначала включить на нем точку доступа (2.4ГГц) и затем включить питание платы.</p>
-                    <p>При отсутствии внешней точки доступа смартфона плата переходит в режим с собственной точкой доступа.</p>
+
+                <div class="callout callout--warn">
+                    <p>⚠️ Для подключения платы к смартфону в дальнейшем необходимо
+                       сначала включить на нём точку доступа (2.4 ГГц) и затем включить
+                       питание платы.</p>
+                    <p>При отсутствии внешней точки доступа смартфона плата переходит
+                       в режим с собственной точкой доступа.</p>
                 </div>
-            </div>
-        </section>
+            </li>
 
-        <!-- Навигационные кнопки -->
-        <div class="nav-buttons">
-            <a href="index.html#setup_crsf_manual" class="nav-btn">На главную страницу</a>
-        </div>
-    </main>
+        </ol>
+    </section>
 
-    <script>
-        // Плавная прокрутка к якорям
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
+    <!-- ═══ Навигация ═══ -->
+    <nav class="nav-buttons" aria-label="Навигация по руководству">
+        <a href="index.html#setup_espnow_manual" class="nav-btn prev">На главную страницу</a>
+    </nav>
 
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 20,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
+</main>
 
-        // Подсветка текущего раздела при прокрутке
-        window.addEventListener('scroll', function() {
-            const chapters = document.querySelectorAll('.chapter');
-            const scrollPosition = window.scrollY + 100;
-
-            chapters.forEach(chapter => {
-                const chapterTop = chapter.offsetTop;
-                const chapterHeight = chapter.clientHeight;
-                const chapterId = chapter.getAttribute('id');
-
-                if(scrollPosition >= chapterTop && scrollPosition < chapterTop + chapterHeight) {
-                    document.querySelectorAll('.toc a').forEach(link => {
-                        link.style.fontWeight = link.getAttribute('href') === `#${chapterId}` ? 'bold' : 'normal';
-                    });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
