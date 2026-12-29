@@ -1,218 +1,283 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инструкция по настройке Betaflight</title>
+    <title>Прошивка и настройка Betaflight — MAVLinkSkyArc</title>
+    <meta name="description" content="Пошаговая инструкция по прошивке и настройке Betaflight для работы с MAVLink-телеметрией.">
+    <meta name="author" content="Демидов В.В.">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Основное содержание руководства -->
-    <main class="guide-content">
-        <header class="guide-header">
-            <h1>🛠 Прошивка и настройка Betaflight</h1>
-        </header>
 
-        <div class="tip">
-                Betaflight версии 2026.12 и выше имеет широкую поддержку MAVLink для использования в наземных станциях (GCS) MissionPlanner и QGroundControl!
-            С их помощью возможно задание маршрута полета, оперативное изменение частоты передачи пакетов MAVLink и пр.
-        </div>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
 
-        <div class="warning">
-                <strong>⚠️ Внимание:</strong> В текущей реализации прошивки ExpressLRS, в MAVLink режиме частота обновления управляющих сигналов (RC) по результатам тестов составляет около 100Hz (отличается от частоты, задаваемой в настройках ELRS пульта управления - 150, 250Hz,...  ).
-                Что может быть недостаточно для агрессивных полетов.
-                Также это нужно учитывать при выборе пресэтов настройки фильтров канала управления в Betaflight конфигураторе.
-        </div>
+<main id="main" class="guide-content page">
 
-        <!-- Глава 1 -->
-        <section id="chapter1" class="chapter">
-            <div class="step">
-                <h3><span class="step-number">1</span>Запуск Betaflight Configurator</h3>
+    <header class="guide-header">
+        <h1>🛠 Прошивка и настройка Betaflight</h1>
+    </header>
+
+    <div class="tip">
+        <p>Betaflight версии 2026.12 и выше имеет широкую поддержку MAVLink
+        для использования в наземных станциях (GCS) MissionPlanner и QGroundControl.
+        С их помощью возможно задание маршрута полёта, оперативное изменение частоты
+        передачи пакетов MAVLink и пр.</p>
+    </div>
+
+    <div class="callout callout--warn">
+        <p><strong>⚠️ Внимание:</strong> в текущей реализации прошивки ExpressLRS
+        в MAVLink-режиме частота обновления управляющих сигналов (RC) по результатам
+        тестов составляет около 100 Гц (отличается от частоты, задаваемой в настройках
+        ELRS пульта управления — 150, 250 Гц, …). Что может быть недостаточно для
+        агрессивных полётов. Также это нужно учитывать при выборе пресетов настройки
+        фильтров канала управления в Betaflight конфигураторе.</p>
+    </div>
+
+    <!-- ═══ Глава 1: Настройка Betaflight ═══ -->
+    <section id="chapter1" class="chapter">
+
+        <ol class="steps">
+
+            <li class="step">
+                <h3>Запуск Betaflight Configurator</h3>
                 <p>
-                  <a href="http:\\app.betaflight.com">Откройте Online Betaflight Configurator. </a>
+                    <a href="https://app.betaflight.com/">Откройте Online Betaflight Configurator.</a>
                 </p>
-                <p>Подключите полетный контроллер</p>
-                <p>Перейдите в раздел Firmware flasher</p>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span> Прошивка Betaflight</h3>
-                <p>Выберите свой полетный контроллер в списке.</p>
-                <p>Выберите последнюю Release версию firmware.</p>
+                <p>Подключите полётный контроллер.</p>
+                <p>Перейдите в раздел <em>Firmware flasher</em>.</p>
+            </li>
+
+            <li class="step">
+                <h3>Прошивка Betaflight</h3>
+                <p>Выберите свой полётный контроллер в списке.</p>
+                <p>Выберите последнюю Release-версию firmware.</p>
                 <p>Укажите необходимые опции.</p>
-                <p>Выберите MAVLINK в качестве Radio Protocol и Telemetry Protocol.</p>
-                <p>Если в будущем необходим CRSF протокол с возможностью переключения между MAVLink и CRSF то в поле ввода 'Custom Defines' впишите: <i>SERIALRX_CRSF  TELEMETRY_CRSF</i>.</p>
+                <p>Выберите <code>MAVLINK</code> в качестве Radio Protocol и Telemetry Protocol.</p>
+                <p>Если в будущем необходим CRSF-протокол с возможностью переключения
+                   между MAVLink и CRSF, то в поле ввода <em>'Custom Defines'</em> впишите:
+                   <code>SERIALRX_CRSF TELEMETRY_CRSF</code>.</p>
                 <p>Загрузите firmware (online).</p>
                 <p>Прошейте firmware.</p>
-                <div class="image-container">
+                <figure class="figure">
                     <img src="images/bf_flash.jpg"
-                         alt="Прошивка Beteflight firmware"
-                         class="guide-image image-50">
-                    <p class="image-caption">Рис. 1:Прошивка Beteflight firmware</p>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">3</span> Настройка режима MAVLink в крайней версии (2026.12) Betaflight App (конфигураторе)</h3>
+                         alt="Прошивка Betaflight firmware"
+                         class="image-50"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 1: Прошивка Betaflight firmware</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Настройка режима MAVLink в крайней версии (2026.12) Betaflight App (конфигураторе)</h3>
                 <p>Войдите в конфигуратор после прошивки BF firmware.</p>
-                <p>Перейдите на закладку Reseiver.</p>
-                <p>Для порта ELRS-приемника включите нужный режим (Serial-Rx). Установите порт подключения к FC. Установите <b>MAVLINK</b> в качестве <i>'Serial Receiver Provider'</i>. </p>
-                <p>Включите телеметрию <i>Telemetry output</i></p>
-                <p>Если при прошивке также был указан CRSF протокол то легко можно переключиться на него при необходимости выбором CRSF в <i>'Serial Receiver Provider'</i>.</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/bf_2026.jpg"
-                             alt="Настройка режима MAVLink"
-                             class="guide-image image-50">
-                        <p class="image-caption">Рис. 2: Настройка MAVLink</p>
-                    </div>
-                </div>
-            </div>
-            <h3> Настройка режима MAVLink в ранней версии (2025.12, 2026.6) конфигуратора</h3>
-            <div class="step">
-                <h3><span class="step-number">1</span> Настройка приемника</h3>
-                <p>Перейдите на закладку Receiver.</p>
-                <p>Установите Receiver mode - Serial, Serial receiver provider - MAVLINK, включите телеметрию</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/bf_receiver.jpg"
-                             alt="Настройка приемника"
-                             class="guide-image image-50">
-                        <p class="image-caption">Рис. 2: Настройка приемника</p>
-                    </div>
-                </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span> Настройка порта UART</h3>
+                <p>Перейдите на закладку <em>Receiver</em>.</p>
+                <p>Для порта ELRS-приёмника включите нужный режим (Serial-Rx). Установите
+                   порт подключения к FC. Установите <strong>MAVLINK</strong> в качестве
+                   <em>'Serial Receiver Provider'</em>.</p>
+                <p>Включите телеметрию <em>Telemetry output</em>.</p>
+                <p>Если при прошивке также был указан CRSF-протокол, то легко можно
+                   переключиться на него при необходимости выбором CRSF в
+                   <em>'Serial Receiver Provider'</em>.</p>
+                <figure class="figure">
+                    <img src="images/bf_2026.jpg"
+                         alt="Настройка режима MAVLink в Betaflight 2026.12"
+                         class="image-50"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 2: Настройка MAVLink</figcaption>
+                </figure>
+            </li>
+
+        </ol>
+
+        <h2>Настройка режима MAVLink в ранней версии (2025.12, 2026.6)</h2>
+
+        <ol class="steps">
+
+            <li class="step">
+                <h3>Настройка приёмника</h3>
+                <p>Перейдите на закладку <em>Receiver</em>.</p>
+                <p>Установите Receiver mode — Serial, Serial receiver provider — MAVLINK,
+                   включите телеметрию.</p>
+                <figure class="figure">
+                    <img src="images/bf_receiver.jpg"
+                         alt="Настройка приёмника MAVLink"
+                         class="image-50"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 3: Настройка приёмника</figcaption>
+                </figure>
+            </li>
+
+            <li class="step">
+                <h3>Настройка порта UART</h3>
                 <p>Войдите в конфигуратор после прошивки BF firmware.</p>
-                <p>Перейдите на закладку Ports.</p>
-                <p>Для порта ELRS-приемника включите режим Serial-Rx и установите MAVLINK в качестве Telemetry Output</p>
-                <div class="image-container">
-                    <div>
-                        <img src="images/bf_port.jpg"
-                             alt="Настройка порта"
-                             class="guide-image image-50">
-                        <p class="image-caption">Рис. 3: Настройка порта</p>
-                    </div>
-                </div>
+                <p>Перейдите на закладку <em>Ports</em>.</p>
+                <p>Для порта ELRS-приёмника включите режим Serial-Rx и установите
+                   MAVLINK в качестве Telemetry Output.</p>
+                <figure class="figure">
+                    <img src="images/bf_port.jpg"
+                         alt="Настройка порта UART"
+                         class="image-50"
+                         loading="lazy" decoding="async">
+                    <figcaption>Рис. 4: Настройка порта</figcaption>
+                </figure>
                 <div class="tip">
-                    <strong>💡 Совет:</strong> Оставьте скорость передачи телеметрии AUTO.
+                    <p><strong>💡 Совет:</strong> оставьте скорость передачи телеметрии <code>AUTO</code>.</p>
                 </div>
-            </div>
-            <div class="warning">
-                <strong>⚠️ Внимание:</strong> Если при прошивке также был указан CRSF протокол, то будьте внимательны при переключении между режимами.
-                Конфигурация с CRSF провайдером и телеметрией на UART является недопустимой и настройки всех портов UART будут сброшены!
-                Поэтому сначала изменяйте Serial receiver provider, а затем настройку порта UART на закладке Ports.
-            </div>
-        </section>
+            </li>
+
+        </ol>
+
+        <div class="callout callout--warn">
+            <p><strong>⚠️ Внимание:</strong> если при прошивке также был указан
+            CRSF-протокол, то будьте внимательны при переключении между режимами.
+            Конфигурация с CRSF-провайдером и телеметрией на UART является недопустимой,
+            и настройки всех портов UART будут сброшены! Поэтому сначала изменяйте
+            Serial receiver provider, а затем настройку порта UART на закладке Ports.</p>
+        </div>
+
+    </section>
+
+    <!-- ═══ Глава 2: Тонкая настройка ═══ -->
+    <section id="chapter2" class="chapter">
 
         <h2>🛠 Тонкая настройка Betaflight</h2>
+
         <div class="description">
+
             <p>Настройки Betaflight по умолчанию обеспечивают функционирование MAVLink.</p>
-            <p>Проверка и более тонкая настройка, позволяющая снизить нагрузку на радиоканал телеметрии, требует использования приложения <a href="https://app.betaflight.com/">Betaflight App</a> для настройки Betaflight -
-            установки отладочного режима логирования MAVLINK_TELEMETRY и команд CLI. А также последующего просмотра полетных записей blackbox во вьювере.</p>
-            <p><b>Betaflight позволяет настраивать частоты передачи пакетов MAVLink телеметрии при помощи CLI команд:</b></p>
-            <ul>
-                <li> <i>mavlink_pos_rate</i> - частота передачи GPS параметров (по умолчанию - 2Hz)</li>
-                <li> <i>mavlink_rc_chan_rate</i> - частота передачи сигналов управления (RC) (по умолчанию - 1Hz)</li>
-                <li> <i>mavlink_ext_status_rate</i> - частота передачи статуса состояния (по умолчанию - 2Hz)</li>
-                <li> <i>mavlink_extra1_rate</i> -частота передачи углового положения (по умолчанию - 2Hz)</li>
-                <li> <i>mavlink_extra2_rate</i> - Heartbeat pack + VFR HUD (по умолчанию - 2Hz)</li>
-                <li> <i>mavlink_extra3_rate</i> - частота передачи состояния батареи (по умолчанию - 1Hz)</li>
-            </ul>
-            <p><b>Для идентификации полета БВС целесообразно изменить настройки с помощью следующих команд CLI:</b></p>
-            <ul>
-                <li> <i>set mavlink_pos_rate = 3</i></li>
-                <li> <i>set mavlink_rc_chan_rate = 0</i></li>
-                <li> <i>set mavlink_ext_status_rate = 0</i></li>
-                <li> <i>set mavlink_extra1_rate = 0</i></li>
-                <li> <i>set mavlink_extra2_rate = 1</i></li>
-                <li> <i>set mavlink_extra3_rate = 1</i></li>
-            </ul>
-            <p>Данные настройки отключают передачу ненужных пакетов и повышают частоту передачи GPS параметров.</p>
-            <p><b>Работа MAVLink телеметрии может быть проверена с помощью записи полетных параметров.</b></p>
-            <p>Откройте <a href="http:\\app.betaflight.com">Online Betaflight Configurator</a>, подключите полетный контроллер, перейдите на страницу "Blackbox" и установите отладочный режим MAVLINK_TELEMETRY.</p>
-            <div class="image-container">
-                    <div>
-                        <img src="images/bbe_debug.jpg"
-                             class="guide-image image-75">
-                        <p class="image-caption">Настройка записи отладочных параметров</p>
-                    </div>
-            </div>
-            <p>Сделайте запись параметров квадрокоптера (можно на земле, без полета).</p>
-            <p>Откройте полетную запись с помощью online приложения <a href="https://app.betaflight.com/">Betaflight App</a> войдя в раздел "Blackbox viewr" ("Просмотр черного ящика").</p>
-            <p>Выберите Debug параметры для просмотра.</p>
-            <p>Проверьте что в процессе передачи телеметрии (по радиоканалу с дрона) не происхоит переполнения TX-буфера:</p>
-            <div class="image-container">
-                    <div>
-                        <img src="images/mav_telem_work.jpg"
-                             class="guide-image image-75">
-                        <p class="image-caption">Проверка TX-буфера</p>
-                    </div>
-            </div>
-            <p>В процессе передачи телеметрии TX-буфер не должен переполняться - Свободное место в буфере (Actual free TX bufer space) не должно опускаться до нуля.</p>
-            <p>Защита буфера от переполнения реализована заданием минимального порога свободного места буфера, выше которого производится отправка пакетов телеметрии.</p>
-            <p>Минимальный порог свободного места буфера задается CLI параметром <i>mavlink_min_txbuff</i>, который по умолчанию задан 35%</p>
-            <p>Проверьте что частота передачи пакетов телеметрии соответствует заданным (по счетчикам соответствующих пакетов):</p>
-            <div class="image-container">
-                    <div>
-                        <img src="images/mav_telem_rates.jpg"
-                             class="guide-image image-75">
-                        <p class="image-caption">Проверка частоты передачи пакетов телеметрии</p>
-                    </div>
-            </div>
-            <p>Проверьте реальную частоту приема RC-сигналов в полетном контроллере:</p>
-            <div class="image-container">
-                    <div>
-                        <img src="images/rc_data.jpg"
-                             class="guide-image image-75">
-                        <p class="image-caption">Проверка частоты RC параметров</p>
-                    </div>
-            </div>
-            <p>В моем случае она составляет 100Hz при настройках в ELRS 250Hz!</p>
-            <p>Такова особенность реализации режима двусторонней передачи MAVLink в ELRS. </p>
-            <p>Это необходимо учитывать при настойке фильтров RC-канала или при выборе пресетов в конфигураторе.</p>
-        </div>
-        <!-- Навигационные кнопки -->
-        <div class="nav-buttons">
-            <a href="index.html#setup_mavlink_manual" class="nav-btn">На главную страницу</a>
-        </div>
-    </main>
 
-    <script>
-        // Плавная прокрутка к якорям
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            <p>Проверка и более тонкая настройка, позволяющая снизить нагрузку
+               на радиоканал телеметрии, требует использования приложения
+               <a href="https://app.betaflight.com/">Betaflight App</a> для настройки
+               Betaflight — установки отладочного режима логирования
+               <code>MAVLINK_TELEMETRY</code> и команд CLI, а также последующего
+               просмотра полётных записей blackbox во вьювере.</p>
+
+            <p><strong>Betaflight позволяет настраивать частоты передачи пакетов
+               MAVLink-телеметрии при помощи CLI-команд:</strong></p>
+            <ul>
+                <li><code>mavlink_pos_rate</code> — частота передачи GPS-параметров (по умолчанию — 2 Гц)</li>
+                <li><code>mavlink_rc_chan_rate</code> — частота передачи сигналов управления (RC) (по умолчанию — 1 Гц)</li>
+                <li><code>mavlink_ext_status_rate</code> — частота передачи статуса состояния (по умолчанию — 2 Гц)</li>
+                <li><code>mavlink_extra1_rate</code> — частота передачи углового положения (по умолчанию — 2 Гц)</li>
+                <li><code>mavlink_extra2_rate</code> — Heartbeat pack + VFR HUD (по умолчанию — 2 Гц)</li>
+                <li><code>mavlink_extra3_rate</code> — частота передачи состояния батареи (по умолчанию — 1 Гц)</li>
+            </ul>
+
+            <p><strong>Для идентификации полёта БВС целесообразно изменить настройки
+               с помощью следующих команд CLI:</strong></p>
+            <ul>
+                <li><code>set mavlink_pos_rate = 3</code></li>
+                <li><code>set mavlink_rc_chan_rate = 0</code></li>
+                <li><code>set mavlink_ext_status_rate = 0</code></li>
+                <li><code>set mavlink_extra1_rate = 0</code></li>
+                <li><code>set mavlink_extra2_rate = 1</code></li>
+                <li><code>set mavlink_extra3_rate = 1</code></li>
+            </ul>
+
+            <p>Данные настройки отключают передачу ненужных пакетов и повышают частоту
+               передачи GPS-параметров.</p>
+
+            <p><strong>Работа MAVLink-телеметрии может быть проверена с помощью записи
+               полётных параметров.</strong></p>
+
+            <p>Откройте <a href="https://app.betaflight.com/">Online Betaflight Configurator</a>,
+               подключите полётный контроллер, перейдите на страницу <em>Blackbox</em>
+               и установите отладочный режим <code>MAVLINK_TELEMETRY</code>.</p>
+
+            <figure class="figure">
+                <img src="images/bbe_debug.jpg"
+                     alt="Настройка записи отладочных параметров Blackbox"
+                     class="image-75"
+                     loading="lazy" decoding="async">
+                <figcaption>Рис. 5: Настройка записи отладочных параметров</figcaption>
+            </figure>
+
+            <p>Сделайте запись параметров квадрокоптера (можно на земле, без полёта).</p>
+
+            <p>Откройте полётную запись с помощью online-приложения
+               <a href="https://app.betaflight.com/">Betaflight App</a>,
+               войдя в раздел <em>Blackbox viewer</em> («Просмотр чёрного ящика»).</p>
+
+            <p>Выберите <em>Debug</em>-параметры для просмотра.</p>
+
+            <p>Проверьте, что в процессе передачи телеметрии (по радиоканалу с дрона)
+               не происходит переполнения TX-буфера:</p>
+
+            <figure class="figure">
+                <img src="images/mav_telem_work.jpg"
+                     alt="Проверка TX-буфера телеметрии"
+                     class="image-75"
+                     loading="lazy" decoding="async">
+                <figcaption>Рис. 6: Проверка TX-буфера</figcaption>
+            </figure>
+
+            <p>В процессе передачи телеметрии TX-буфер не должен переполняться —
+               свободное место в буфере (<em>Actual free TX buffer space</em>) не должно
+               опускаться до нуля.</p>
+
+            <p>Защита буфера от переполнения реализована заданием минимального порога
+               свободного места буфера, выше которого производится отправка пакетов
+               телеметрии.</p>
+
+            <p>Минимальный порог свободного места буфера задаётся CLI-параметром
+               <code>mavlink_min_txbuff</code>, который по умолчанию задан <code>35%</code>.</p>
+
+            <p>Проверьте, что частота передачи пакетов телеметрии соответствует заданным
+               (по счётчикам соответствующих пакетов):</p>
+
+            <figure class="figure">
+                <img src="images/mav_telem_rates.jpg"
+                     alt="Проверка частоты передачи пакетов телеметрии"
+                     class="image-75"
+                     loading="lazy" decoding="async">
+                <figcaption>Рис. 7: Проверка частоты передачи пакетов телеметрии</figcaption>
+            </figure>
+
+            <p>Проверьте реальную частоту приёма RC-сигналов в полётном контроллере:</p>
+
+            <figure class="figure">
+                <img src="images/rc_data.jpg"
+                     alt="Проверка частоты RC-сигналов"
+                     class="image-75"
+                     loading="lazy" decoding="async">
+                <figcaption>Рис. 8: Проверка частоты RC параметров</figcaption>
+            </figure>
+
+            <p>В моём случае она составляет 100 Гц при настройках в ELRS 250 Гц!</p>
+
+            <p>Такова особенность реализации режима двусторонней передачи MAVLink в ELRS.</p>
+
+            <p>Это необходимо учитывать при настройке фильтров RC-канала или при выборе
+               пресетов в конфигураторе.</p>
+
+        </div>
+    </section>
+
+    <!-- ═══ Навигация ═══ -->
+    <nav class="nav-buttons" aria-label="Навигация по руководству">
+        <a href="index.html#setup_mavlink_manual" class="nav-btn prev">На главную страницу</a>
+    </nav>
+
+</main>
+
+<script>
+    // Плавная прокрутка к якорям (для ссылок с #)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
                 e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 20,
-                        behavior: 'smooth'
-                    });
-                }
-            });
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
         });
+    });
+</script>
 
-        // Подсветка текущего раздела при прокрутке
-        window.addEventListener('scroll', function() {
-            const chapters = document.querySelectorAll('.chapter');
-            const scrollPosition = window.scrollY + 100;
-
-            chapters.forEach(chapter => {
-                const chapterTop = chapter.offsetTop;
-                const chapterHeight = chapter.clientHeight;
-                const chapterId = chapter.getAttribute('id');
-
-                if(scrollPosition >= chapterTop && scrollPosition < chapterTop + chapterHeight) {
-                    document.querySelectorAll('.toc a').forEach(link => {
-                        link.style.fontWeight = link.getAttribute('href') === `#${chapterId}` ? 'bold' : 'normal';
-                    });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
