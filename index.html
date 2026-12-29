@@ -1,413 +1,488 @@
-﻿ <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAVLinkSkyArc — Адаптер телеметрии для «Небосвод»</title>
     <meta name="description" content="Приложение для приёма данных MAVLink с дрона и их передачи в Государственную систему идентификации БВС через платформу «Небосвод».">
-    <meta name="author" content="[Демидов В.В.]">
-
-    <!-- Подключаем ваши существующие стили -->
+    <meta name="author" content="Демидов В.В.">
     <link rel="stylesheet" href="style.css">
-    <!-- Подключение шрифта Roboto для копирования стиля из приложения -->
 </head>
 <body>
-    <div class="warning">
-        <h1>УВАЖАЕМЫЕ ПОЛЬЗОВАТЕЛИ!</h1>
-        <h1>Платформа "Небосвод" заработала для идентификации БВС!</h1>
-        <h1>Однако приложение MAVLinkSkyArc требует доработки для реализации крайних изменений протокола обмена данными.</h1>
-        <h2>Обновление программы выйдет в ближайшее время.</h2>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- ═══ Баннер-уведомление ═══ -->
+<div class="banner" role="alert" aria-live="assertive">
+    <div class="banner__text">
+        <strong>Уважаемые пользователи!</strong>
+        Платформа «Небосвод» запущена для идентификации БВС. Приложение MAVLinkSkyArc
+        требует доработки под крайние изменения протокола обмена — обновление выйдет
+        после их получения.
     </div>
-    <div class="main-container">
-        <div class="logo">🚁️📡</div>
-        <h1>MAVLinkSkyArc</h1>
-        <p class="tagline">Мост телеметрии MAVLink в Государственную систему идентификации БВС</p>
-        <p class="warning"><a href="license.html"</a> <b>ПЕРЕД НАЧАЛОМ РАБОТЫ ОЗНАКОМЬТЕСЬ С ЛИЦЕНЗИОННЫМ СОГЛАШЕНИЕМ</b></p>
-        <a href="https://www.rustore.ru/catalog/app/ru.demidov.mavlink_skyarc" class="nav-btn">Скачать MAVLinkSkyArc на RuStore</a>
-        <div class="contact-item" id="contact">
-            <span class="contact-icon">📧</span>
-            <div class="contact-info">
-                  <div class="contact-label">Email для обратной связи</div>
-                  <div class="contact-value">demvlad2@yandex.ru</div>
-            </div>
-        </div>
-        <div class="description">
-            <p><b>MAVLinkSkyArс:</b> <i>Android</i> приложение для сбора <i>MAVLink</i> и <i>CRSF</i> телеметрии БВС и передачи данных в <i>Государственную систему идентификации БВС</i>
-                                <a href="http://publication.pravo.gov.ru/document/0001202412030025">
-                                  (ПП РФ №1701 30.11.2024)
-                                </a>
-                                  через
-                                  <a href="https://www.skyarc.ru/">
-                                    платформу "Небосвод".
-                                  </a>
-            </p>
+    <button class="banner__close" type="button" aria-label="Закрыть уведомление"
+            onclick="this.closest('.banner').remove()">×</button>
+</div>
+
+<div class="main-container">
+
+    <!-- ═══ HERO ═══ -->
+    <header class="hero">
+        <div class="hero__logo" aria-hidden="true">🚁️📡</div>
+        <h1 class="hero__title">MAVLinkSkyArc</h1>
+        <p class="hero__tagline">
+            Мост телеметрии MAVLink в Государственную систему идентификации БВС
+        </p>
+
+        <!-- Предусловие: лицензия ПЕРЕД скачиванием -->
+        <p class="hero__license">
+            <a href="license.html">
+                📄 Перед началом работы ознакомьтесь с лицензионным соглашением
+            </a>
+        </p>
+
+        <div class="hero__actions">
+            <a class="btn btn--primary"
+               href="https://www.rustore.ru/catalog/app/ru.demidov.mavlink_skyarc">
+                Скачать на RuStore
+            </a>
         </div>
 
-        <div class="features">
-            <div class="feature">
-                <h3>📡 Приём MAVLink и CRSF телеметрии по сети Wi-Fi</h3>
-                <p>Подключение к прошивкам дронов <a href="http://www.betaflight.com/">Betaflight</a>,
-                   INAV, ArduPilot, PX4 с помощью аппаратуры управления <a href="http://www.expresslrs.com/">ExpressLRS.</a></p>
-            </div>
-            <div class="feature">
-                <h3>⚡ Идентификация полета БВС</h3>
-                <p>Отправка полетных параметров в Государственную систему идентификации БВС через платформу <a href="https://www.skyarc.ru/">"Небосвод".</a></p>
-            </div>
-            <div class="feature">
-                <h3>📊 Индикация параметров полета</h3>
-                <p>Отображение параметров полета на экране, положения БВС и оператора на карте 🗺️</p>
-            </div>
-        </div>
-        <div class="guide-header">
-            <h1>📖 ОБЩАЯ ИНФОРМАЦИЯ</h1>
-        </div>
-        <div class="description">
-            <p>Программа <a href="https://www.rustore.ru/catalog/app/ru.demidov.mavlink_skyarc"><b>MAVLinkSkyArc</b></a> принимает полетные параметры по Wi-Fi на UDP порт 14550 по протоколам передачи полетных данных MAVLink, CRSF и позволяет транслировать их в Государственную систему идентификации полетов БВС.</p>
-            <p><u><b>Поддерживаются прошивки дронов</b></u>: <a href="http://www.betaflight.com/">Betaflight</a>, INAV, ArduPilot, PX4.</p>
-            <b>Для получения информации от дрона может использоваться аппаратура управлния <a href="http://www.expresslrs.com/">ExpressLRS</a> в режимах:</b>
-            <ul>
-                <li><a href="https://www.expresslrs.org/software/mavlink/">Трансляция MAVLink телеметрии по Wi-Fi;</a></li>
-                <li><a href="https://www.expresslrs.org/software/backpack-telemetry/">Передача CRSF телеметрии по техноглогии ESP-NOW</a> с ретрансляцией ее в формат MAVLink Wi-Fi при помощи дополнительной <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge">платы ESP32.</a></li>
-                <li><a href="https://github.com/ExpressLRS/Backpack/pull/211">Передача CRSF телеметрии по Wi-Fi <b>(прошивка Backpack версии 1.5.6 и выше)</b> </a> </li>
+        <p class="hero__contact">
+            <span aria-hidden="true">📧</span>
+            <a href="mailto:demvlad2@yandex.ru">demvlad2@yandex.ru</a>
+        </p>
+    </header>
+
+    <!-- ═══ Липкое оглавление ═══ -->
+    <nav class="pagetoc" aria-label="Содержание страницы">
+        <ul>
+            <li><a href="#features">Возможности</a></li>
+            <li><a href="#info">Общая информация</a></li>
+            <li><a href="#setup">Настройка режимов</a></li>
+            <li><a href="#guide">Инструкция к программе</a></li>
+        </ul>
+    </nav>
+
+    <main id="main" class="page">
+
+        <!-- ═══ Возможности ═══ -->
+        <section id="features" class="section">
+            <h2 class="section__title">Возможности программы MAVLinkSkyArc</h2>
+            <ul class="cards">
+                <li class="card">
+                    <h3>📡 Приём MAVLink и CRSF по Wi‑Fi</h3>
+                    <p>Подключение к прошивкам дронов
+                       <a href="http://www.betaflight.com/">Betaflight</a>, INAV,
+                       ArduPilot, PX4 с помощью аппаратуры управления
+                       <a href="http://www.expresslrs.com/">ExpressLRS</a>.</p>
+                </li>
+                <li class="card">
+                    <h3>⚡ Идентификация полёта БВС</h3>
+                    <p>Отправка полётных параметров в Государственную систему
+                       идентификации БВС через платформу
+                       <a href="https://www.skyarc.ru/">«Небосвод»</a>.</p>
+                </li>
+                <li class="card">
+                    <h3>📊 Индикация параметров полёта</h3>
+                    <p>Отображение параметров полёта на экране, положения БВС
+                       и оператора на карте 🗺️</p>
+                </li>
             </ul>
-            <p>
-                В первых двух режимах аппаратура ExpressLRS получает телеметрию с квадрокоптера и раздает ее по WiFi по протоколу MAVLink на UDP порт 14550,
-                что позволяет подключать компьютерные программы <b>MissionPlanner</b>, <b>QGroundControl</b> (поддерживаемые специальными <a href="https://www.skyarc.ru/terms/simplify">плагинами "Небосвод"</a>)
-                и <i>Android</i> программу <a href="https://www.rustore.ru/catalog/app/ru.demidov.mavlink_skyarc"><b>MAVLinkSkyArc</b></a>  для идентификации полета БВС.
-            </p>
-            <p>
-                Программа <a href="https://www.rustore.ru/catalog/app/ru.demidov.mavlink_skyarc"><b>MAVLinkSkyArc</b></a> начиная с версии <i>1.3.0</i> наряду с MAVLink позволяет читать по Wi-Fi CRSF пакеты, транслируемые аппаратурой ExpressLRS.
-            </p>
-            <p>Также возможно использование других устройств, передающих телеметрию по Wi-Fi.</p>
-
-            <p>Передача телеметрии в Государственную систему идентификации БВС требует
-                <a href="https://www.skyarc.ru/"> авторизации в системе "Небосвод"</a> и наличия у БВС <i>регистрационного номера</i>.
-            </p>
-            <p> Для работы приложения <b>MAVLinkSkyArc</b> необходима <i>специальная настройка</i> прошивки дрона и аппаратуры управления ExpressLRS для работы в режимах <a href="#setup_mavlink_manual"> MAVLink-ELRS,</a>
-                <a href="#setup_espnow_manual">CRSF->ESP-NOW->MAVLink</a> или <a href="#setup_crsf_manual">CRSF-WiFi</a>
-            </p>
-        </div>
-
-        <div class="guide-header">
-            <h1>📖 ИНСТРУКЦИЯ ПО РАБОТЕ С ПРОГРАММОЙ MAVLinkSkyArc</h1>
-        </div>
-        <div class="description">
-            <h2>Интерфейс программы включает</h2>
-            <h3>Рабочие страницы:</h3>
-            <ul>
-                <li>🔐 Авторизация</li>
-                <li>✈️ Полет</li>
-                <li>📊 Телеметрия</li>
-                <li>🗺️ Карта</li>
-                <li>📋 Журнал</li>
-                <li>ℹ️ О программе</li>
-            </ul>
-            <h3>Строку состояния, показывающюю исправность элементов, необходимых для приема телеметрии от БВС и трансляции ее в Государственную систему идентификации:</h3>
-            <ul>
-                <li>🌐 Поключение к интернет</li>
-                <li>🔐 Авторизация в системе "Небосвод"</li>
-                <li>🔌 Прием смартфоном данных телеметрии по WiFi</li>
-                <li>🛰️ Захват спутников (GPS Fix)</li>
-                <li>✈️ Трансляция полетных параметров в систему идентификации - разрешение на полет</li>
-            </ul>
-            <div class="image-container">
-                    <img src="images/about.jpg"
-                         alt="Прошивка Beteflight firmware"
-                         class="guide-image image-30">
-                    <p class="image-caption">Общий вид программы</p>
-            </div>
-        </div>
-
-        <div class="warning">
-            <p>⚠️ Рекомендуется использование режима с подключением ELRS аппаратуры к точке доступа Wi-Fi на смартфоне.</p>
-            <p>⚠️ Продолжительная работа программы в спящем режиме Android может зависеть от его версии. Рекомендуется отключение спящего режима, либо предварительная проверка работы программы! </p>
-        </div>
-        <div class="warning">
-            <p>⚠️ Обязательно проверяйте стабильность приема данных телеметрии по Wi-Fi перед началом полета!</p>
-        </div>
-
-        <section id="chapter1" class="chapter">
-            <div class="step">
-                <h3><span class="step-number">0</span>Первый запуск и настройка программы</h3>
-                <div class="warning">
-                    <p><strong>⚠️ Внимание:</strong> Программа работает в режиме сервиса, в том числе и в "спящем режиме", с отображением иконки в системной строке состояния и окошка уведомления вверху экрана под "шторкой".
-                    Окошко уведомления показывает состояние программы и позволяет активировать ее после сворачивания. Завершение работы программы стандартное - смахните справа налево находясь на закладке Авторизация. Смахивание на других закладках переводит на Авторизацию. </p>
-                </div>
-                <div class="image-container">
-                    <img src="images/service_notify.jpg"
-                         alt="Прошивка Beteflight firmware"
-                         class="guide-image image-50">
-                    <p class="image-caption">Окно уведомлений программы</p>
-                </div>
-                <div class="warning">
-                      <p>
-                          <strong>Внимание:</strong> ⚠️ Программа требует специальных разрешений, запрашиваемых при первом запуске: геолокация, выдача уведомлений и <b>отключение оптимизации батареи</b>.
-                      </p>
-                </div>
-                <p><b>Подтвердите разрешения</b></p>
-                <div class="image-comparison">
-                        <div>
-                            <img src="images/notify_permission.jpg"
-                                 class="guide-image  image-50">
-                            <p class="image-caption">Разрешение уведомлений</p>
-                        </div>
-                        <div>
-                            <img src="images/location_permission.jpg"
-                                 class="guide-image  image-50">
-                            <p class="image-caption">Разрешение Геолокации</p>
-                        </div>
-                </div>
-                <div class="warning">
-                    <p>
-                        <strong>Внимание:</strong> ⚠️ Программа требует <b>отключение оптимизации батареи</b>.
-                    </p>
-                </div>
-                <p><b>Отключите оптимизацию батареи для приложения при первом запуске</b></p>
-                <div class="image-comparison">
-                        <div>
-                            <img src="images/app_battery_find.jpg"
-                                 class="guide-image image-50">
-                            <p class="image-caption">Запрет оптимизации батареи, шаг 1</p>
-                        </div>
-                        <div>
-                            <img src="images/app_battery_off.jpg"
-                                 class="guide-image image-50">
-                            <p class="image-caption">Запрет оптимизации батареи, шаг 2</p>
-                        </div>
-                </div>
-                <div class="warning" id="battery-warning">
-                    <p>
-                        <strong>Внимание:</strong> ⚠️ Программа требует <b>отключение оптимизации батареи в настройках Android</b>.
-                    </p>
-                </div>
-                <p><b>Отключите все опции оптимизации батареи (настройки могут отличаться в разных версиях Android)</b></p>
-                <p style="text-align: center;">Пример настроек для Android 15, 16</p>
-                <div class="image-comparison">
-                    <div>
-                        <img src="images/battery_opt1.jpg"
-                             class="guide-image  image-50">
-                        <p class="image-caption">Отключение оптимизации 1</p>
-                    </div>
-                    <div>
-                        <img src="images/battery_opt2.jpg"
-                             alt="Полет"
-                             class="guide-image  image-50">
-                        <p class="image-caption">Отключение оптимизации 2</p>
-                    </div>
-                </div>
-                <div class="image-comparison">
-                    <div>
-                        <img src="images/battery_opt3.jpg"
-                             class="guide-image  image-50">
-                        <p class="image-caption">Отключение оптимизации 3</p>
-                    </div>
-                </div>
-            </div>
         </section>
 
-        <section id="chapter1" class="chapter">
-            <div class="step">
-                <h3><span class="step-number">1</span>Запуск аппаратуры и программы</h3>
-                <ul>
-                    <li>Включите на смартфоне точку доступа Wi-Fi, настроенную для подключения к ней Backpack ExpressLRS (или платы ESP32 при использовании CRSF телеметрии)</li>
-                    <li>Включите аппаратуру ExpressLRS</li>
-                    <li>Включите питание платы ESP32 при использовании CRSF телеметрии</li>
-                    <li>Проверьте подключение аппаратуры к точке доступа Wi-Fi смартфона</li>
-                    <li>Включите питание дрона</li>
-                    <li>Запустите приложение MAVLinkSkyArc</li>
-                </ul>
-                <div class="warning">
-                    <p><strong>⚠️ Внимание:</strong> Проверьте в строке состояния:</p>
+        <!-- ═══ Общая информация ═══ -->
+        <section id="info" class="section">
+            <h2 class="section__title">📖 Общая информация</h2>
+
+            <p>
+                <strong>MAVLinkSkyArc</strong> — <em>Android</em>-приложение для сбора
+                <em>MAVLink</em>- и <em>CRSF</em>-телеметрии БВС и передачи данных
+                в Государственную систему идентификации БВС
+                (<a href="http://publication.pravo.gov.ru/document/0001202412030025">ПП РФ № 1701 от 30.11.2024</a>)
+                через <a href="https://www.skyarc.ru/">платформу «Небосвод»</a>.
+            </p>
+
+            <p>
+                Программа принимает полётные параметры по Wi‑Fi на UDP-порт 14550
+                по протоколам MAVLink и CRSF и транслирует их
+                в Государственную систему идентификации полётов БВС.
+            </p>
+
+            <p>
+                <strong>Поддерживаются прошивки дронов:</strong>
+                <a href="http://www.betaflight.com/">Betaflight</a>, INAV, ArduPilot, PX4.
+            </p>
+
+            <p>
+                <strong>Для получения информации от дрона может использоваться
+                аппаратура управления <a href="http://www.expresslrs.com/">ExpressLRS</a>
+                в режимах:</strong>
+            </p>
+            <ul>
+                <li><a href="https://www.expresslrs.org/software/mavlink/">Трансляция MAVLink-телеметрии по Wi‑Fi</a></li>
+                <li><a href="https://www.expresslrs.org/software/backpack-telemetry/">Передача CRSF-телеметрии по технологии ESP‑NOW</a>
+                    с ретрансляцией её в формат MAVLink Wi‑Fi при помощи дополнительной
+                    <a href="https://github.com/demvlad/ESPNow-to-MAVLink-UDP-Bridge">платы ESP32</a></li>
+                <li><a href="https://github.com/ExpressLRS/Backpack/pull/211">Передача CRSF-телеметрии по Wi‑Fi
+                    <strong>(прошивка Backpack версии 1.5.6 и выше)</strong></a></li>
+            </ul>
+
+            <p>
+                В первых двух режимах аппаратура ExpressLRS получает телеметрию с квадрокоптера
+                и раздаёт её по Wi‑Fi по протоколу MAVLink на UDP-порт 14550, что позволяет
+                подключать компьютерные программы <strong>MissionPlanner</strong>,
+                <strong>QGroundControl</strong> (поддерживаемые специальными
+                <a href="https://www.skyarc.ru/terms/simplify">плагинами «Небосвод»</a>)
+                и <em>Android</em>-программу <strong>MAVLinkSkyArc</strong>
+                для идентификации полёта БВС.
+            </p>
+
+            <p>
+                <strong>MAVLinkSkyArc</strong> начиная с версии <em>1.3.0</em>
+                наряду с MAVLink позволяет читать по Wi‑Fi CRSF-пакеты,
+                транслируемые аппаратурой ExpressLRS.
+            </p>
+
+            <p>Также возможно использование других устройств, передающих телеметрию по Wi‑Fi.</p>
+
+            <p>
+                Передача телеметрии в Государственную систему идентификации БВС требует
+                <a href="https://www.skyarc.ru/">авторизации в системе «Небосвод»</a>
+                и наличия у БВС <em>регистрационного номера</em>.
+            </p>
+
+            <p>
+                Для работы приложения <strong>MAVLinkSkyArc</strong> необходима
+                <em>специальная настройка</em> прошивки дрона и аппаратуры управления
+                ExpressLRS для работы в режимах
+                MAVLink‑ELRS, CRSF → ESP‑NOW → MAVLink или CRSF‑WiFi.
+            </p>
+        </section>
+
+        <!-- ═══ Настройка режимов — аккордеон ═══ -->
+        <section id="setup" class="section">
+            <h2 class="section__title">🛠 Настройка режимов</h2>
+            <p>Перед работой требуется специальная настройка прошивки дрона
+               и аппаратуры управления.</p>
+
+            <details class="accordion" id="setup_mavlink_manual">
+                <summary>📖 MAVLink‑ELRS</summary>
+                <div class="accordion__body">
+                    <p><strong>Требования:</strong> Betaflight ≥ 2025.12.1, INAV, ArduPilot, PX4;
+                       ExpressLRS ≥ 3.5.0; TX Backpack ≥ 1.5.0.</p>
+                    <div class="callout callout--warn">
+                        <strong>⚠️ Внимание:</strong> в текущей реализации режима MAVLink
+                        в ExpressLRS частота обновления RC по результатам тестов составляет
+                        около 100 Гц (отличается от задаваемой в настройках пульта — 150, 250 Гц…).
+                        Учитывайте это при использовании данного режима.
+                    </div>
+                    <p>Руководство: <a href="https://www.expresslrs.org/software/mavlink/">expresslrs.org</a>.</p>
+                    <nav class="pagetoc-sub" aria-label="Настройка MAVLink‑ELRS">
+                        <ol>
+                            <li><a href="bf.html">Установка и настройка Betaflight</a></li>
+                            <li><a href="elrs.html">Настройка ExpressLRS</a></li>
+                            <li><a href="checking.html">Проверка работоспособности</a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </details>
+
+            <details class="accordion" id="setup_espnow_manual">
+                <summary>📖 CRSF → ESP‑NOW → MAVLink</summary>
+                <div class="accordion__body">
+                    <p>Требуется дополнительная плата ESP32 со специальным ПО.</p>
+                    <nav class="pagetoc-sub" aria-label="Настройка CRSF → ESP‑NOW">
+                        <ol>
+                            <li><a href="bf_crsf.html">Прошивка и настройка Betaflight</a></li>
+                            <li><a href="elrs_espnow.html">Настройка ExpressLRS</a></li>
+                            <li><a href="esp32.html">Прошивка платы ESP32</a></li>
+                            <li><a href="checking.html">Проверка работоспособности</a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </details>
+
+            <details class="accordion" id="setup_crsf_manual">
+                <summary>📖 CRSF‑WiFi</summary>
+                <div class="accordion__body">
+                    <p>Требуется <a href="https://github.com/ExpressLRS/Backpack/pull/211">Backpack ELRS 1.5.6+</a>.
+                       Прошивка БВС — в стандартном CRSF-режиме.</p>
+                    <p><em>Данная функция является экспериментальной.</em></p>
+                    <nav class="pagetoc-sub" aria-label="Настройка CRSF‑WiFi">
+                        <ol>
+                            <li><a href="elrs_crsf.html">Настройка ExpressLRS</a></li>
+                            <li><a href="checking.html">Проверка работоспособности</a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </details>
+        </section>
+
+        <!-- ═══ Безопасность ═══ -->
+        <section id="safety" class="section">
+            <h2 class="section__title">⚠️ Безопасность</h2>
+            <div class="callout callout--warn">
+                <p>⚠️ Рекомендуется использование режима с подключением ELRS-аппаратуры
+                   к точке доступа Wi‑Fi на смартфоне.</p>
+                <p>⚠️ Продолжительная работа программы в спящем режиме Android может зависеть
+                   от его версии. Рекомендуется отключение спящего режима либо предварительная
+                   проверка работы программы!</p>
+                <p>⚠️ Обязательно проверяйте стабильность приёма данных телеметрии по Wi‑Fi
+                   перед началом полёта!</p>
+            </div>
+        </section>
+        <!-- ═══ Инструкция ═══ -->
+        <section id="guide" class="section">
+            <h2 class="section__title">📖 Инструкция по работе с программой</h2>
+
+            <p>Интерфейс программы включает:</p>
+            <div class="two-col">
+                <div>
+                    <h3>Рабочие страницы</h3>
                     <ul>
-                        <li>стабильность приема данных телеметрии 🔌✅</li>
-                        <li>наличие интернета 🌐✅</li>
-                        <li>захват спутников (необходимо не менее 4) 🛰✅</li>
+                        <li>🔐 Авторизация</li>
+                        <li>✈️ Полёт</li>
+                        <li>📊 Телеметрия</li>
+                        <li>🗺️ Карта</li>
+                        <li>📋 Журнал</li>
+                        <li>ℹ️ О программе</li>
                     </ul>
-                    <p>Проверьте наличие и корректность параметров на странице "📊 Телеметрия" и адекватность позиции БВС на странице "🗺️ Карта"</p>
                 </div>
-            </div>
-            <div class="step">
-                <h3><span class="step-number">2</span> Авторизация в системе "Небосвод"</h3>
-                <p>Перейдите на страницу "🔐 Авторизация" MAVLinkSkyArc и авторизируйтесь в системе "Небосвод"</p>
-                <p>При успехе, в строке состояния отобразятся символы 🔐✅ и программа автоматически перейдет на страницу "✈️ Полет".</p>
-                <div class="image-container">
-                    <img src="images/authority.jpg"
-                         alt="Прошивка Beteflight firmware"
-                         class="guide-image image-30">
-                    <p class="image-caption">Авторизация</p>
-                </div>
-            </div>
-
-            <div class="step">
-                <h3><span class="step-number">3</span> Включение трансляции параметров в Государственную систему идентификации</h3>
-                <ul>
-                    <li>Перейдите на страницу "✈️ Полет".</li>
-                    <li>Выберите учетный номер БВС из списка. Список формируется в процессе авторизации и включает <i>БВС массой от 250г., зарегистрированные в системе "Небосвод".</i>
-                        Название выбранного БВС отображается под учетным номером.</li>
-                    <li>При наличии всех необходимых условий кнопка управления будет активной, с надписью "✅Система исправна! 👇Нажми для полета!". В противном случае кнопка будет заблокирована с надписью "❌Система не готова! 🛑Полет запрещен!"</li>
-                    <li>Нажмите на кнопку управления. Начнется трансляция параметров полета в систему идентификации. Кнопка изменит цвет на зеленый, с надписью "✈️✅Полет разрешен! 📡Трансляция данных!".</li>
-                    <li>В строке состояния появится разрешение на полет ✈️✅</li>
-                    <li>Выполните полет. В случае отказов трансляции в процессе полета на кнопке управления отображается сообщение "⚠Отказ трансляции! 👎Заверши полет!" </li>
-                    <li>По завершению полета отключите трансляцию параметров нажатием на кнопку управления</li>
-                </ul>
-                <div class="image-comparison">
-                    <div>
-                        <img src="images/system_not_ready.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Система не готова к работе</p>
-                    </div>
-                    <div>
-                        <img src="images/system_ready.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Система готова к работе</p>
-                    </div>
-                    <div>
-                        <img src="images/flight.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Полет разрешен</p>
-                    </div>
-                    <div>
-                        <img src="images/flight_fault.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Отказ системы в процессе полета</p>
-                    </div>
-                </div>
-                <div class="warning">
-                    <strong>⚠️ Внимание:</strong> Включение/отключение передачи данных и переход в тестовый режим требуют дополнительного подтверждения на всплывающих диалоговых панелях.
-                </div>
-                <div class="warning">
-                    <strong>⚠️ Внимание:</strong> "Тестовый режим" предназначен только для проверки системы на земле. При этом данные отправляются на сервер с пометкой Тест. Полет в этом режиме запрещен.
-                    При этом на кнопке управления отображается текст "✅Система исправна! 👇Нажми для тестовой⚠ трансляции!" и "📡Тестовая тансляция! 🛑Полет запрещен!"
-                    <p>Во время полета включение "Тестового режима" заблокировано.</p>
-                </div>
-                <div class="image-comparison">
-                    <div>
-                        <img src="images/system_ready_for_test.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Система готова к тестовой трансляции</p>
-                    </div>
-                    <div>
-                        <img src="images/system_test.jpg"
-                             alt="Полет"
-                             class="guide-image image-30">
-                        <p class="image-caption">Тестовая трансляция параметров</p>
-                    </div>
+                <div>
+                    <h3>Строка состояния</h3>
+                    <ul>
+                        <li>🌐 Подключение к интернету</li>
+                        <li>🔐 Авторизация в системе «Небосвод»</li>
+                        <li>🔌 Приём смартфоном данных телеметрии по Wi‑Fi</li>
+                        <li>🛰️ Захват спутников (GPS Fix)</li>
+                        <li>✈️ Трансляция полётных параметров — разрешение на полёт</li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="step">
-                <h3><span class="step-number">4</span> Дополнительные функции</h3>
-                <p>На странице "🗺️ Карта" отображаются позиция пилота и дрона, а также траектория полета</p>
-                <p>Кнопки управления позволяют центрировать карту на пилоте или дроне а также очистить трэк полета.</p>
-                <div class="image-container">
-                    <img src="images/map.jpg"
-                         alt="Карта"
-                         class="guide-image image-30">
-                    <p class="image-caption">Карта</p>
-                </div>
-                <p>На странице "📋 Журнал" выводятся ошибки при работе программы.</p>
-                <p>Просьба сообщить при их возникновении.</p>
-                <div class="image-container">
-                    <img src="images/log.jpg"
-                         alt="Журнал"
-                         class="guide-image image-30">
-                    <p class="image-caption">Журнал</p>
-                </div>
-            </div>
+            <figure class="figure figure--narrow">
+                <img src="images/about.jpg" alt="Общий вид приложения" loading="lazy" decoding="async">
+                <figcaption>Общий вид программы</figcaption>
+            </figure>
 
+            <ol class="steps">
+
+                <li class="step">
+                    <h3>Первый запуск и настройка программы</h3>
+                    <div class="callout callout--warn">
+                        <strong>⚠️ Внимание:</strong> программа работает в режиме сервиса, в том числе
+                        и в «спящем режиме», с отображением иконки в системной строке состояния
+                        и окошка уведомления вверху экрана под «шторкой». Окошко уведомления
+                        показывает состояние программы и позволяет активировать её после сворачивания.
+                        Завершение работы стандартное — смахните справа налево, находясь на закладке
+                        «Авторизация». Смахивание на других закладках переводит на «Авторизацию».
+                    </div>
+                    <figure class="figure figure--narrow">
+                        <img src="images/service_notify.jpg" alt="Окно уведомлений программы"
+                             loading="lazy" decoding="async">
+                        <figcaption>Окно уведомлений программы</figcaption>
+                    </figure>
+                    <div class="callout callout--warn">
+                        <strong>Внимание:</strong> ⚠️ программа требует специальных разрешений,
+                        запрашиваемых при первом запуске: геолокация, выдача уведомлений
+                        и <strong>отключение оптимизации батареи</strong>.
+                    </div>
+                    <p><strong>Подтвердите разрешения</strong></p>
+                    <div class="image-comparison">
+                        <figure>
+                            <img src="images/notify_permission.jpg" alt="Разрешение уведомлений"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Разрешение уведомлений</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/location_permission.jpg" alt="Разрешение геолокации"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Разрешение геолокации</figcaption>
+                        </figure>
+                    </div>
+                    <div class="callout callout--warn">
+                        <strong>Внимание:</strong> ⚠️ программа требует
+                        <strong>отключения оптимизации батареи</strong>.
+                    </div>
+                    <p><strong>Отключите оптимизацию батареи для приложения при первом запуске</strong></p>
+                    <div class="image-comparison">
+                        <figure>
+                            <img src="images/app_battery_find.jpg" alt="Запрет оптимизации батареи, шаг 1"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Запрет оптимизации батареи, шаг 1</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/app_battery_off.jpg" alt="Запрет оптимизации батареи, шаг 2"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Запрет оптимизации батареи, шаг 2</figcaption>
+                        </figure>
+                    </div>
+                    <div class="callout callout--warn" id="battery-warning">
+                        <strong>Внимание:</strong> ⚠️ программа требует
+                        <strong>отключения оптимизации батареи в настройках Android</strong>.
+                    </div>
+                    <p><strong>Отключите все опции оптимизации батареи
+                       (настройки могут отличаться в разных версиях Android)</strong></p>
+                    <p style="text-align: center;">Пример настроек для Android 15, 16</p>
+                    <div class="image-comparison">
+                        <figure>
+                            <img src="images/battery_opt1.jpg" alt="Отключение оптимизации 1"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Отключение оптимизации 1</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/battery_opt2.jpg" alt="Отключение оптимизации 2"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Отключение оптимизации 2</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/battery_opt3.jpg" alt="Отключение оптимизации 3"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Отключение оптимизации 3</figcaption>
+                        </figure>
+                    </div>
+                </li>
+
+                <li class="step">
+                    <h3>Запуск аппаратуры и программы</h3>
+                    <ul>
+                        <li>Включите на смартфоне точку доступа Wi‑Fi, настроенную для подключения
+                            к ней Backpack ExpressLRS (или платы ESP32 при использовании CRSF-телеметрии)</li>
+                        <li>Включите аппаратуру ExpressLRS</li>
+                        <li>Включите питание платы ESP32 при использовании CRSF-телеметрии</li>
+                        <li>Проверьте подключение аппаратуры к точке доступа Wi‑Fi смартфона</li>
+                        <li>Включите питание дрона</li>
+                        <li>Запустите приложение MAVLinkSkyArc</li>
+                    </ul>
+                    <div class="callout callout--warn">
+                        <strong>⚠️ Внимание:</strong> проверьте в строке состояния:
+                        <ul>
+                            <li>стабильность приёма данных телеметрии 🔌✅</li>
+                            <li>наличие интернета 🌐✅</li>
+                            <li>захват спутников (необходимо не менее 4) 🛰✅</li>
+                        </ul>
+                        <p>Проверьте наличие и корректность параметров на странице
+                           «📊 Телеметрия» и адекватность позиции БВС на странице «🗺️ Карта».</p>
+                    </div>
+                </li>
+
+                <li class="step">
+                    <h3>Авторизация в системе «Небосвод»</h3>
+                    <p>Перейдите на страницу «🔐 Авторизация» MAVLinkSkyArc
+                       и авторизуйтесь в системе «Небосвод».</p>
+                    <p>При успехе в строке состояния отобразятся символы 🔐✅,
+                       и программа автоматически перейдёт на страницу «✈️ Полёт».</p>
+                    <figure class="figure figure--narrow">
+                        <img src="images/authority.jpg" alt="Авторизация"
+                             loading="lazy" decoding="async">
+                        <figcaption>Авторизация</figcaption>
+                    </figure>
+                </li>
+
+                <li class="step">
+                    <h3>Включение трансляции параметров
+                        в Государственную систему идентификации</h3>
+                    <ol>
+                        <li>Перейдите на страницу «✈️ Полёт».</li>
+                        <li>Выберите учётный номер БВС из списка. Список формируется в процессе
+                            авторизации и включает <em>БВС массой от 250 г, зарегистрированные
+                            в системе «Небосвод»</em>. Название выбранного БВС отображается
+                            под учётным номером.</li>
+                        <li>При наличии всех необходимых условий кнопка управления будет активной,
+                            с надписью «✅ Система исправна! 👇 Нажми для полёта!». В противном
+                            случае кнопка будет заблокирована с надписью
+                            «❌ Система не готова! 🛑 Полёт запрещён!».</li>
+                        <li>Нажмите на кнопку управления — начнётся трансляция параметров полёта
+                            в систему идентификации. Кнопка изменит цвет на зелёный,
+                            с надписью «✈️✅ Полёт разрешён! 📡 Трансляция данных!».</li>
+                        <li>В строке состояния появится разрешение на полёт ✈️✅.</li>
+                        <li>Выполните полёт. В случае отказов трансляции в процессе полёта
+                            на кнопке управления отображается сообщение
+                            «⚠ Отказ трансляции! 👎 Заверши полёт!».</li>
+                        <li>По завершении полёта отключите трансляцию параметров нажатием
+                            на кнопку управления.</li>
+                    </ol>
+                    <div class="image-comparison">
+                        <figure>
+                            <img src="images/system_not_ready.jpg" alt="Система не готова к работе"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Система не готова к работе</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/system_ready.jpg" alt="Система готова к работе"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Система готова к работе</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/flight.jpg" alt="Полёт разрешён"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Полёт разрешён</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/flight_fault.jpg" alt="Отказ системы в процессе полёта"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Отказ системы в процессе полёта</figcaption>
+                        </figure>
+                    </div>
+                    <div class="callout callout--warn">
+                        <strong>⚠️ Внимание:</strong> включение/отключение передачи данных
+                        и переход в тестовый режим требуют дополнительного подтверждения
+                        на всплывающих диалоговых панелях.
+                    </div>
+                    <div class="callout callout--warn">
+                        <strong>⚠️ Внимание:</strong> «Тестовый режим» предназначен только
+                        для проверки системы на земле. При этом данные отправляются на сервер
+                        с пометкой «Тест». Полёт в этом режиме запрещён. На кнопке управления
+                        отображается текст «✅ Система исправна! 👇 Нажми для тестовой
+                        ⚠ трансляции!» и «📡 Тестовая трансляция! 🛑 Полёт запрещён!».
+                        <p>Во время полёта включение «Тестового режима» заблокировано.</p>
+                    </div>
+                    <div class="image-comparison">
+                        <figure>
+                            <img src="images/system_ready_for_test.jpg"
+                                 alt="Система готова к тестовой трансляции"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Система готова к тестовой трансляции</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/system_test.jpg"
+                                 alt="Тестовая трансляция параметров"
+                                 loading="lazy" decoding="async">
+                            <figcaption>Тестовая трансляция параметров</figcaption>
+                        </figure>
+                    </div>
+                </li>
+
+                <li class="step">
+                    <h3>Дополнительные функции</h3>
+                    <p>На странице «🗺️ Карта» отображаются позиция пилота и дрона,
+                       а также траектория полёта.</p>
+                    <p>Кнопки управления позволяют центрировать карту на пилоте или дроне,
+                       а также очистить трек полёта.</p>
+                    <figure class="figure figure--narrow">
+                        <img src="images/map.jpg" alt="Карта"
+                             loading="lazy" decoding="async">
+                        <figcaption>Карта</figcaption>
+                    </figure>
+                    <p>На странице «📋 Журнал» выводятся ошибки при работе программы.</p>
+                    <p>Просьба сообщить при их возникновении.</p>
+                    <figure class="figure figure--narrow">
+                        <img src="images/log.jpg" alt="Журнал"
+                             loading="lazy" decoding="async">
+                        <figcaption>Журнал</figcaption>
+                    </figure>
+                </li>
+            </ol>
         </section>
+    </main>
 
-        <div class="guide-header" id="setup_mavlink_manual">
-            <h1>📖 ИНСТРУКЦИЯ ПО НАСТРОЙКЕ РЕЖИМА MAVLink-ELRS</h1>
-        </div>
-        <div class="description">
-            <h2>💡 Требования для режима MAVLink-ELRS</h2>
-            <p><u>Поддерживаются прошивки:</u></p>
-            <ul>
-                <li><a href="http://www.betaflight.com/">Betaflight</a>, начиная с версии <a href="https://github.com/betaflight/betaflight/releases">2025.12.1</a></li>
-                <li>INAV</li>
-                <li>ArduPilot</li>
-                <li>PX4</li>
-            </ul>
-            <p><u>Минимальная версия ExpressLRS</u>
-                <p>Transmitter/receiver firmware: 3.5.0</p>
-                <p>TX Backpack firmware: 1.5.0</p>
-            <div class="warning">
-                <strong>⚠️ Внимание:</strong> В текущей реализации режима MAVLink в ExpressLRS, частота обновления управляющих сигналов (RC) по результатам тестов составляет около 100Hz (отличается от частоты, задаваемой в настройках ELRS пульта управления - 150, 250Hz,...  ).
-                Учитывайте это при использовании данного режима!
-            </div>
-            <p>Инструкция по настройке режима для прошивок <a href="http://www.betaflight.com/">Betaflight</a>, INAV, ArduPilot, PX4 приведена в <a href="https://www.expresslrs.org/software/mavlink/"> руководстве ExpressLRS.</a></p>
-            <p>Далее приведено полное описание настройки аппаратуры и прошивки <a href="http://www.betaflight.com/">Betaflight</a> для режима MAVLink-ELRS.</p>
-        </div>
-        <nav class="toc">
-            <h2>🛠 Настройка режима MAVLink-ELRS</h2>
-            <ul>
-                <li><a href="bf.html">1. Установка и настройка Betaflight</a></li>
-                <li><a href="elrs.html">2. Настройка ExpressLRS</a></li>
-                <li><a href="checking.html">3. Проверка работоспособности</a></li>
-            </ul>
-        </nav>
+    <footer class="footer">
+        <p class="copyright">© Демидов В.В., 2026. Все права защищены.</p>
+    </footer>
 
-        <div class="guide-header"  id="setup_espnow_manual">
-            <h1>📖 ИНСТРУКЦИЯ ПО НАСТРОЙКЕ РЕЖИМА CRSF->ESP-NOW->MAVLink</h1>
-        </div>
-        <div class="description">
-            <h2>💡 Требования для режима CRSF->ESP-NOW->MAVLink</h2>
-            <p>Для ретрансляции CRSF ESP-NOW телеметрии от аппаратуры ELRS в Wi-Fi раздачу по протоколу MAVLink необходима <b>дополнительная плата ESP32</b> со специальным ПО.</p>
-            <p>Далее приведено полное описание настройки аппаратуры и прошивки <a href="http://www.betaflight.com/">Betaflight</a> для режима CRSF->ESP-NOW->MAVLink.</p>
-        </div>
-        <nav class="toc">
-            <h2>🛠 Настройка режима CRSF->ESP-NOW->MAVLink</h2>
-            <ul>
-                <li><a href="bf_crsf.html">1. Прошивка и настройка Betaflight</a></li>
-                <li><a href="elrs_espnow.html">2. Настройка ExpressLRS</a></li>
-                <li><a href="esp32.html">3. Прошивка и настройка платы ESP32</a></li>
-                <li><a href="checking.html">4. Проверка работоспособности</a></li>
-            </ul>
-        </nav>
-        <div class="guide-header"  id="setup_crsf_manual">
-            <h1>📖 ИНСТРУКЦИЯ ПО НАСТРОЙКЕ РЕЖИМА CRSF-WiFi</h1>
-        </div>
-        <div class="description">
-            <h2>💡 Требования для режима CRSF</h2>
-            <p>Для трансляции телеметрии от аппаратуры ELRS в <a href="https://github.com/ExpressLRS/Backpack/pull/211">Wi-Fi раздачу по протоколу CRSF необходима прошивка Backpack ELRS версии 1.5.6 и выше</a></p>
-            <p><i>Данная функция явдяется экспериментальной.</i></p>
-            <p>Прошивка БВС использует стандартный CRSF режим.</p>
-        </div>
-        <nav class="toc">
-            <h2>🛠 Настройка режима CRSF->Wi-Fi</h2>
-            <ul>
-                <li><a href="elrs_crsf.html">1. Настройка ExpressLRS</a></li>
-                <li><a href="checking.html">2. Проверка работоспособности</a></li>
-            </ul>
-        </nav>
+</div><!-- /.main-container -->
 
-        <div class="footer">
-            <p class="copyright">© Демидов В.В., 2026. Все права защищены.</p>
-        </div>
-    </div>
-
-    <!-- Ваши скрипты (если нужны) -->
-    <script src="script.js"></script>
-
-    <script>
-        // Минимальный скрипт для интерактивности
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Страница MAVLinkSkyArc загружена');
-
-            // Простая анимация для кнопок
-            const buttons = document.querySelectorAll('.btn');
-            buttons.forEach(btn => {
-                btn.addEventListener('mouseenter', function() {
-                    this.style.transition = 'all 0.3s ease';
-                });
-            });
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>
